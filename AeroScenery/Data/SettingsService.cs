@@ -7,8 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 
@@ -24,7 +22,7 @@ namespace AeroScenery.Data
 
         public SettingsService()
         {
-            this.registryService = new RegistryService();
+            registryService = new RegistryService();
         }
 
         public Settings GetSettings()
@@ -33,15 +31,15 @@ namespace AeroScenery.Data
 
             string myDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
-            this.settingsFilePath = String.Format("{0}{1}AeroScenery{2}settings.xml", myDocumentsPath, 
+            settingsFilePath = String.Format("{0}{1}AeroScenery{2}settings.xml", myDocumentsPath, 
                 Path.DirectorySeparatorChar, Path.DirectorySeparatorChar);
 
-            if (File.Exists(this.settingsFilePath))
+            if (File.Exists(settingsFilePath))
             {
                 // We have a settings.xml file so let's try to read it
                 try
                 {
-                    using (var streamReader = new StreamReader(this.settingsFilePath))
+                    using (var streamReader = new StreamReader(settingsFilePath))
                     {
                         XmlSerializer serializer = new XmlSerializer(typeof(Settings));
                         settings = (Settings)serializer.Deserialize(streamReader);
@@ -76,8 +74,8 @@ namespace AeroScenery.Data
                     settings = registryService.GetSettingsLegacy();
 
                     // Save before we delete the registry key
-                    this.SetDefaultSettingsWhereNull(settings);
-                    this.SaveSettings(settings);
+                    SetDefaultSettingsWhereNull(settings);
+                    SaveSettings(settings);
 
                     registryService.DeleteRegistrySubKeyTree();
                 }
@@ -90,8 +88,8 @@ namespace AeroScenery.Data
             }
 
             // Any settings that are null will be set to their default value
-            this.SetDefaultSettingsWhereNull(settings);
-            this.SaveSettings(settings);
+            SetDefaultSettingsWhereNull(settings);
+            SaveSettings(settings);
 
             return settings;
         }
@@ -100,7 +98,7 @@ namespace AeroScenery.Data
         {
             try
             {
-                using (var streamWriter = new StreamWriter(this.settingsFilePath))
+                using (var streamWriter = new StreamWriter(settingsFilePath))
                 {
                     XmlSerializer serializer = new XmlSerializer(typeof(Settings));
                     serializer.Serialize(streamWriter, settings);
@@ -336,7 +334,7 @@ namespace AeroScenery.Data
                     messageBox.ShowDialog();
                 }
 
-                this.SaveSettings(settings);
+                SaveSettings(settings);
             }
 
     }

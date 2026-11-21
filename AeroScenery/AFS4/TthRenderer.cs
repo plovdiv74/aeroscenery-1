@@ -26,7 +26,7 @@ namespace AeroScenery.AFS4
 
         public void Report(T value)
         {
-            this.handler(value);
+            handler(value);
         }
     }
 
@@ -118,9 +118,9 @@ namespace AeroScenery.AFS4
                     progress.Report(new TthRendererProgress { TilesDone = 0, TilesTotal = tiles.Count, Message = message });
                 }
             });
-            await this.dem.PrepareAsync(CellsFor(tiles), report, cancellation);
+            await dem.PrepareAsync(CellsFor(tiles), report, cancellation);
 
-            Directory.CreateDirectory(this.outputDirectory);
+            Directory.CreateDirectory(outputDirectory);
             int done = 0;
             foreach (var tile in tiles)
             {
@@ -132,7 +132,7 @@ namespace AeroScenery.AFS4
                 }
                 else
                 {
-                    var path = Path.Combine(this.outputDirectory, tile.Name("maph") + ".tth");
+                    var path = Path.Combine(outputDirectory, tile.Name("maph") + ".tth");
                     TthWriter.Write(path, tile.Level, samples);
                     result.Written.Add(path);
                 }
@@ -166,7 +166,7 @@ namespace AeroScenery.AFS4
             {
                 for (int u = 0; u < side; u++)
                 {
-                    var h = this.dem.Height(lon[u], lat[r]);
+                    var h = dem.Height(lon[u], lat[r]);
                     if (h == null)
                     {
                         Interlocked.Increment(ref missing);

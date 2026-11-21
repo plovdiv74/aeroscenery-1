@@ -2,15 +2,10 @@
 using log4net;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
-using System.Globalization;
 
 namespace AeroScenery.UI
 {
@@ -31,13 +26,13 @@ namespace AeroScenery.UI
 
             public override string ToString()
             {
-                return this.Text;
+                return Text;
             }
         }
 
         private void LoadElevationTab(Settings settings)
         {
-            this.tthLevelsCheckedListBox.Items.Clear();
+            tthLevelsCheckedListBox.Items.Clear();
             foreach (var item in new[]
             {
                 new TthLevelItem { Level = 7, Text = "Level 7" },
@@ -48,37 +43,37 @@ namespace AeroScenery.UI
                 new TthLevelItem { Level = 12, Text = "Level 12 (best with 1/3\" data)" },
             })
             {
-                this.tthLevelsCheckedListBox.Items.Add(item, settings.TthLevelsToGenerate.Contains(item.Level));
+                tthLevelsCheckedListBox.Items.Add(item, settings.TthLevelsToGenerate.Contains(item.Level));
             }
 
-            this.LoadElevationSources(settings.ElevationSource);
+            LoadElevationSources(settings.ElevationSource);
         }
 
         private void LoadElevationSources(string selectedName)
         {
-            this.elevationSourcesPathLabel.Text = DirectoryHelper.ElevationSourcesPath;
-            this.elevationSourceComboBox.Items.Clear();
+            elevationSourcesPathLabel.Text = DirectoryHelper.ElevationSourcesPath;
+            elevationSourceComboBox.Items.Clear();
             try
             {
                 var sources = AFS4.ElevationSources.Load(DirectoryHelper.ElevationSourcesPath);
                 foreach (var source in sources)
                 {
-                    this.elevationSourceComboBox.Items.Add(source);
+                    elevationSourceComboBox.Items.Add(source);
                 }
 
-                this.elevationSourceComboBox.DisplayMember = "Name";
+                elevationSourceComboBox.DisplayMember = "Name";
                 var selected = sources.FirstOrDefault(s => s.Name == selectedName) ?? sources.FirstOrDefault();
-                this.elevationSourceComboBox.SelectedItem = selected;
+                elevationSourceComboBox.SelectedItem = selected;
             }
             catch (Exception ex)
             {
-                this.elevationSourceNotesLabel.Text = "Could not read the elevation sources: " + ex.Message;
+                elevationSourceNotesLabel.Text = "Could not read the elevation sources: " + ex.Message;
             }
         }
 
         private void elevationSourceComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var source = this.elevationSourceComboBox.SelectedItem as AFS4.ElevationSource;
+            var source = elevationSourceComboBox.SelectedItem as AFS4.ElevationSource;
             if (source == null)
             {
                 return;
@@ -95,13 +90,13 @@ namespace AeroScenery.UI
                 text += "\n" + source.Attribution;
             }
 
-            this.elevationSourceNotesLabel.Text = text;
+            elevationSourceNotesLabel.Text = text;
         }
 
         private void openElevationSourcesButton_Click(object sender, EventArgs e)
         {
             // Make sure the file exists (written with the defaults), then open it in the default editor for .json.
-            this.LoadElevationSources((this.elevationSourceComboBox.SelectedItem as AFS4.ElevationSource)?.Name);
+            LoadElevationSources((elevationSourceComboBox.SelectedItem as AFS4.ElevationSource)?.Name);
             if (File.Exists(DirectoryHelper.ElevationSourcesPath))
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("notepad.exe", "\"" + DirectoryHelper.ElevationSourcesPath + "\""));
@@ -110,46 +105,46 @@ namespace AeroScenery.UI
 
         private void reloadElevationSourcesButton_Click(object sender, EventArgs e)
         {
-            this.LoadElevationSources((this.elevationSourceComboBox.SelectedItem as AFS4.ElevationSource)?.Name);
+            LoadElevationSources((elevationSourceComboBox.SelectedItem as AFS4.ElevationSource)?.Name);
         }
 
         private void closeButton_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void okButton_Click(object sender, EventArgs e)
         {
             var settings = AeroSceneryManager.Instance.Settings;
 
-            settings.WorkingDirectory = pathWithTrailingDirectorySeparatorChar(this.workingFolderTextBox.Text);
-            settings.AeroSceneryDBDirectory = pathWithTrailingDirectorySeparatorChar(this.aeroSceneryDatabaseFolderTextBox.Text);
-            settings.AFS2UserDirectory = pathWithTrailingDirectorySeparatorChar(this.afsUserFolderTextBox.Text);
+            settings.WorkingDirectory = pathWithTrailingDirectorySeparatorChar(workingFolderTextBox.Text);
+            settings.AeroSceneryDBDirectory = pathWithTrailingDirectorySeparatorChar(aeroSceneryDatabaseFolderTextBox.Text);
+            settings.AFS2UserDirectory = pathWithTrailingDirectorySeparatorChar(afsUserFolderTextBox.Text);
 
 
-            settings.UserAgent = this.userAgentTextBox.Text;
+            settings.UserAgent = userAgentTextBox.Text;
 
             // Elevation
-            var elevationSource = this.elevationSourceComboBox.SelectedItem as AFS4.ElevationSource;
+            var elevationSource = elevationSourceComboBox.SelectedItem as AFS4.ElevationSource;
             if (elevationSource != null)
             {
                 settings.ElevationSource = elevationSource.Name;
             }
 
-            var tthLevels = this.tthLevelsCheckedListBox.CheckedItems.Cast<TthLevelItem>().Select(l => l.Level).ToList();
+            var tthLevels = tthLevelsCheckedListBox.CheckedItems.Cast<TthLevelItem>().Select(l => l.Level).ToList();
             settings.TthLevelsToGenerate = tthLevels.Count > 0 ? tthLevels : new List<int> { 10 };
 
-            if (!String.IsNullOrEmpty(this.downloadWaitTextBox.Text))
+            if (!String.IsNullOrEmpty(downloadWaitTextBox.Text))
             {
-                settings.DownloadWaitMs = int.Parse(this.downloadWaitTextBox.Text);
+                settings.DownloadWaitMs = int.Parse(downloadWaitTextBox.Text);
             }
 
-            if (!String.IsNullOrEmpty(this.downloadWaitRandomTextBox.Text))
+            if (!String.IsNullOrEmpty(downloadWaitRandomTextBox.Text))
             {
-                settings.DownloadWaitRandomMs = int.Parse(this.downloadWaitRandomTextBox.Text);
+                settings.DownloadWaitRandomMs = int.Parse(downloadWaitRandomTextBox.Text);
             }
 
-            switch (this.simultaneousDownloadsComboBox.SelectedIndex)
+            switch (simultaneousDownloadsComboBox.SelectedIndex)
             {
                 case 0:
                     settings.SimultaneousDownloads = 4;
@@ -163,15 +158,15 @@ namespace AeroScenery.UI
             }
 
             // Image processing
-            settings.TtcGeoConvertBrightness = this.ttcGeoConvertBrightnessCheckBox.Checked;
-            settings.TtcSeaTransparent = this.ttcSeaTransparentCheckBox.Checked;
-            settings.TtcSeaKeepMetres = String.IsNullOrEmpty(this.ttcSeaKeepTextBox.Text) ? 0 : int.Parse(this.ttcSeaKeepTextBox.Text);
-            settings.TtcSeaFadeMetres = String.IsNullOrEmpty(this.ttcSeaFadeTextBox.Text) ? 0 : int.Parse(this.ttcSeaFadeTextBox.Text);
-            var seaColour = AeroSceneryManager.ParseColour(this.ttcSeaColourTextBox.Text);
+            settings.TtcGeoConvertBrightness = ttcGeoConvertBrightnessCheckBox.Checked;
+            settings.TtcSeaTransparent = ttcSeaTransparentCheckBox.Checked;
+            settings.TtcSeaKeepMetres = String.IsNullOrEmpty(ttcSeaKeepTextBox.Text) ? 0 : int.Parse(ttcSeaKeepTextBox.Text);
+            settings.TtcSeaFadeMetres = String.IsNullOrEmpty(ttcSeaFadeTextBox.Text) ? 0 : int.Parse(ttcSeaFadeTextBox.Text);
+            var seaColour = AeroSceneryManager.ParseColour(ttcSeaColourTextBox.Text);
             settings.TtcSeaColour = String.Format("{0},{1},{2}", seaColour[0], seaColour[1], seaColour[2]);
 
             AeroSceneryManager.Instance.SaveSettings();
-            this.Hide();
+            Hide();
             log.Info("Settings saved");
         }
 
@@ -179,35 +174,35 @@ namespace AeroScenery.UI
         {
             var settings = AeroSceneryManager.Instance.Settings;
 
-            this.workingFolderTextBox.Text = settings.WorkingDirectory;
-            this.aeroSceneryDatabaseFolderTextBox.Text = settings.AeroSceneryDBDirectory;
-            this.afsUserFolderTextBox.Text = settings.AFS2UserDirectory;
+            workingFolderTextBox.Text = settings.WorkingDirectory;
+            aeroSceneryDatabaseFolderTextBox.Text = settings.AeroSceneryDBDirectory;
+            afsUserFolderTextBox.Text = settings.AFS2UserDirectory;
 
-            this.userAgentTextBox.Text = settings.UserAgent;
+            userAgentTextBox.Text = settings.UserAgent;
 
-            this.LoadElevationTab(settings);
-            this.downloadWaitTextBox.Text = settings.DownloadWaitMs.ToString();
-            this.downloadWaitRandomTextBox.Text = settings.DownloadWaitRandomMs.ToString();
+            LoadElevationTab(settings);
+            downloadWaitTextBox.Text = settings.DownloadWaitMs.ToString();
+            downloadWaitRandomTextBox.Text = settings.DownloadWaitRandomMs.ToString();
 
             switch (settings.SimultaneousDownloads)
             {
                 case 4:
-                    this.simultaneousDownloadsComboBox.SelectedIndex = 0;
+                    simultaneousDownloadsComboBox.SelectedIndex = 0;
                     break;
                 case 6:
-                    this.simultaneousDownloadsComboBox.SelectedIndex = 1;
+                    simultaneousDownloadsComboBox.SelectedIndex = 1;
                     break;
                 case 8:
-                    this.simultaneousDownloadsComboBox.SelectedIndex = 2;
+                    simultaneousDownloadsComboBox.SelectedIndex = 2;
                     break;
             }
 
             // Image processing
-            this.ttcGeoConvertBrightnessCheckBox.Checked = settings.TtcGeoConvertBrightness.Value;
-            this.ttcSeaTransparentCheckBox.Checked = settings.TtcSeaTransparent.Value;
-            this.ttcSeaKeepTextBox.Text = settings.TtcSeaKeepMetres.Value.ToString();
-            this.ttcSeaFadeTextBox.Text = settings.TtcSeaFadeMetres.Value.ToString();
-            this.ttcSeaColourTextBox.Text = settings.TtcSeaColour;
+            ttcGeoConvertBrightnessCheckBox.Checked = settings.TtcGeoConvertBrightness.Value;
+            ttcSeaTransparentCheckBox.Checked = settings.TtcSeaTransparent.Value;
+            ttcSeaKeepTextBox.Text = settings.TtcSeaKeepMetres.Value.ToString();
+            ttcSeaFadeTextBox.Text = settings.TtcSeaFadeMetres.Value.ToString();
+            ttcSeaColourTextBox.Text = settings.TtcSeaColour;
         }
 
         private void folderBrowserDialog1_HelpRequest(object sender, EventArgs e)
@@ -218,36 +213,36 @@ namespace AeroScenery.UI
         private void workingFolderButton_Click(object sender, EventArgs e)
         {
             var settings = AeroSceneryManager.Instance.Settings;
-            DialogResult result = this.folderBrowserDialog1.ShowDialog();
+            DialogResult result = folderBrowserDialog1.ShowDialog();
 
             if (result == DialogResult.OK)
             {
-                this.workingFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
-                settings.WorkingDirectory = this.workingFolderTextBox.Text;
+                workingFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
+                settings.WorkingDirectory = workingFolderTextBox.Text;
             }
         }
 
         private void aerosceneryDatabaseFolderButton_Click(object sender, EventArgs e)
         {
             var settings = AeroSceneryManager.Instance.Settings;
-            DialogResult result = this.folderBrowserDialog1.ShowDialog();
+            DialogResult result = folderBrowserDialog1.ShowDialog();
 
             if (result == DialogResult.OK)
             {
-                this.aeroSceneryDatabaseFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
-                settings.AeroSceneryDBDirectory = this.aeroSceneryDatabaseFolderTextBox.Text;
+                aeroSceneryDatabaseFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
+                settings.AeroSceneryDBDirectory = aeroSceneryDatabaseFolderTextBox.Text;
             }
         }
 
         private void afsUserFolderButton_Click(object sender, EventArgs e)
         {
             var settings = AeroSceneryManager.Instance.Settings;
-            DialogResult result = this.folderBrowserDialog1.ShowDialog();
+            DialogResult result = folderBrowserDialog1.ShowDialog();
 
             if (result == DialogResult.OK)
             {
-                this.afsUserFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
-                settings.AFS2UserDirectory = this.afsUserFolderTextBox.Text;
+                afsUserFolderTextBox.Text = folderBrowserDialog1.SelectedPath;
+                settings.AFS2UserDirectory = afsUserFolderTextBox.Text;
             }
         }
 
@@ -301,7 +296,7 @@ namespace AeroScenery.UI
         private void ttcSeaMetresTextBox_TextChanged(object sender, EventArgs e)
         {
             var textBox = (TextBox)sender;
-            var numbersOnly = this.GetInteger(textBox.Text);
+            var numbersOnly = GetInteger(textBox.Text);
             if (textBox.Text != numbersOnly)
             {
                 textBox.Text = numbersOnly;
@@ -310,21 +305,21 @@ namespace AeroScenery.UI
 
         private void downloadWaitTextBox_TextChanged(object sender, EventArgs e)
         {
-            var numbersOnly = this.GetInteger(this.downloadWaitTextBox.Text);
+            var numbersOnly = GetInteger(downloadWaitTextBox.Text);
 
-            if (this.downloadWaitTextBox.Text != numbersOnly)
+            if (downloadWaitTextBox.Text != numbersOnly)
             {
-                this.downloadWaitTextBox.Text = numbersOnly;
+                downloadWaitTextBox.Text = numbersOnly;
             }
         }
 
         private void downloadWaitRandomTextBox_TextChanged(object sender, EventArgs e)
         {
-            var numbersOnly = this.GetInteger(this.downloadWaitRandomTextBox.Text);
+            var numbersOnly = GetInteger(downloadWaitRandomTextBox.Text);
 
-            if (this.downloadWaitRandomTextBox.Text != numbersOnly)
+            if (downloadWaitRandomTextBox.Text != numbersOnly)
             {
-                this.downloadWaitRandomTextBox.Text = numbersOnly;
+                downloadWaitRandomTextBox.Text = numbersOnly;
             }
         }
 

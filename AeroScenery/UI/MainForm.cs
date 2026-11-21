@@ -5,26 +5,16 @@ using AeroScenery.Data;
 using AeroScenery.Data.Mappers;
 using AeroScenery.Data.Models;
 using AeroScenery.FileManagement;
-using AeroScenery.OrthophotoSources;
 using AeroScenery.UI;
 using GMap.NET;
 using GMap.NET.MapProviders;
 using GMap.NET.WindowsForms;
 using log4net;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace AeroScenery
@@ -70,13 +60,13 @@ namespace AeroScenery
         {
             InitializeComponent();
 
-            this.afs2Grid = new AFS2Grid();
-            this.gridSquareMapper = new GridSquareMapper();
-            this.gMapControlManager = new GMapControlManager();
-            this.sceneryInstaller = new SceneryInstaller();
-            this.fileManager = new FileManager();
+            afs2Grid = new AFS2Grid();
+            gridSquareMapper = new GridSquareMapper();
+            gMapControlManager = new GMapControlManager();
+            sceneryInstaller = new SceneryInstaller();
+            fileManager = new FileManager();
 
-            this.actionsRunning = false;
+            actionsRunning = false;
 
             mainMap.MinZoom = 2;
             mainMap.MaxZoom = 23;
@@ -86,28 +76,28 @@ namespace AeroScenery
             SelectedAFS2GridSquares = new Dictionary<string, GridSquareViewModel>();
             DownloadedAFS2GridSquares = new Dictionary<string, GridSquareViewModel>();
 
-            this.downloadThreadProgressControls = new List<DownloadThreadProgressControl>();
-            this.uiSetFromSettings = false;
+            downloadThreadProgressControls = new List<DownloadThreadProgressControl>();
+            uiSetFromSettings = false;
 
-            this.afsGridSquareSelectionSize = 9;
-            this.gridSquareSelectionSizeToolstripCombo.SelectedIndex = 0;
+            afsGridSquareSelectionSize = 9;
+            gridSquareSelectionSizeToolstripCombo.SelectedIndex = 0;
 
             // TODO - Make this dynamic
-            this.downloadThreadProgressControls.Add(this.downloadThreadProgress1);
-            this.downloadThreadProgressControls.Add(this.downloadThreadProgress2);
-            this.downloadThreadProgressControls.Add(this.downloadThreadProgress3);
-            this.downloadThreadProgressControls.Add(this.downloadThreadProgress4);
+            downloadThreadProgressControls.Add(downloadThreadProgress1);
+            downloadThreadProgressControls.Add(downloadThreadProgress2);
+            downloadThreadProgressControls.Add(downloadThreadProgress3);
+            downloadThreadProgressControls.Add(downloadThreadProgress4);
 
-            this.downloadThreadProgress1.SetDownloadThreadNumber(1);
-            this.downloadThreadProgress2.SetDownloadThreadNumber(2);
-            this.downloadThreadProgress3.SetDownloadThreadNumber(3);
-            this.downloadThreadProgress4.SetDownloadThreadNumber(4);
+            downloadThreadProgress1.SetDownloadThreadNumber(1);
+            downloadThreadProgress2.SetDownloadThreadNumber(2);
+            downloadThreadProgress3.SetDownloadThreadNumber(3);
+            downloadThreadProgress4.SetDownloadThreadNumber(4);
 
-            this.gridSquareLabel.Text = "";
+            gridSquareLabel.Text = "";
 
-            this.gMapControlManager.GMapControl = this.mainMap;
+            gMapControlManager.GMapControl = mainMap;
 
-            this.shownSelectionSizeChangeInfo = true;
+            shownSelectionSizeChangeInfo = true;
         }
 
         public void Initialize()
@@ -125,26 +115,26 @@ namespace AeroScenery
             // Items, not DataSource: CheckedListBox doesn't support data binding, and setting DataSource throws a
             // NullReferenceException inside CheckedListBox.RefreshItems (it restores check states of items that
             // didn't exist yet). WinForms catches it, but the debugger breaks on it at every start.
-            this.afsLevelsCheckBoxList.DisplayMember = "Name";
-            this.afsLevelsCheckBoxList.Items.AddRange(afsLevels.ToArray());
-            this.afsLevelsCheckBoxList.ClearSelected();
+            afsLevelsCheckBoxList.DisplayMember = "Name";
+            afsLevelsCheckBoxList.Items.AddRange(afsLevels.ToArray());
+            afsLevelsCheckBoxList.ClearSelected();
 
-            this.UpdateUIFromSettings();
+            UpdateUIFromSettings();
 
-            this.dataRepository = new SqlLiteDataRepository();
-            this.dataRepository.Settings = AeroSceneryManager.Instance.Settings;
+            dataRepository = new SqlLiteDataRepository();
+            dataRepository.Settings = AeroSceneryManager.Instance.Settings;
 
-            this.LoadDownloadedGridSquares();
+            LoadDownloadedGridSquares();
 
             versionToolStripLabel.Text = "v" + AeroSceneryManager.Instance.Version;
 
-            this.processCheckBoxListEvents = true;
+            processCheckBoxListEvents = true;
 
         }
 
         private void MainForm_Shown(object sender, EventArgs e)
         {
-            TextBoxAppender.ConfigureTextBoxAppender(this.logTextBox);
+            TextBoxAppender.ConfigureTextBoxAppender(logTextBox);
 
             log.Info(String.Format("AeroScenery v{0} Started", AeroSceneryManager.Instance.Version));
         }
@@ -160,19 +150,19 @@ namespace AeroScenery
             switch (settings.OrthophotoSource)
             {
                 case OrthoPhotoSources.OrthophotoSource.Bing:
-                    this.imageSourceComboBox.SelectedIndex = 0;
+                    imageSourceComboBox.SelectedIndex = 0;
                     break;
                 case OrthoPhotoSources.OrthophotoSource.Google:
-                    this.imageSourceComboBox.SelectedIndex = 1;
+                    imageSourceComboBox.SelectedIndex = 1;
                     break;
                 case OrthoPhotoSources.OrthophotoSource.USGS:
-                    this.imageSourceComboBox.SelectedIndex = 2;
+                    imageSourceComboBox.SelectedIndex = 2;
                     break;
             }
 
             // Zoom Level
-            this.zoomLevelTrackBar.Value = settings.ZoomLevel.Value;
-            this.setZoomLevelLabelText();
+            zoomLevelTrackBar.Value = settings.ZoomLevel.Value;
+            setZoomLevelLabelText();
 
             // AFS Levels To Generate
             for (int i = 0; i < afsLevelsCheckBoxList.Items.Count; i++)
@@ -191,12 +181,12 @@ namespace AeroScenery
             switch (settings.ActionSet)
             {
                 case Common.ActionSet.Custom:
-                    this.actionSetComboBox.SelectedIndex = 1;
-                    this.SetCustomActions();
+                    actionSetComboBox.SelectedIndex = 1;
+                    SetCustomActions();
                     break;
                 case Common.ActionSet.Default:
-                    this.actionSetComboBox.SelectedIndex = 0;
-                    this.SetDefaultActions();
+                    actionSetComboBox.SelectedIndex = 0;
+                    SetDefaultActions();
                     break;
             }
 
@@ -216,37 +206,37 @@ namespace AeroScenery
                 mainMap.Position = new PointLatLng(settings.MapControlLastX.Value, settings.MapControlLastY.Value);
             }
 
-            this.uiSetFromSettings = true;
+            uiSetFromSettings = true;
 
         }
 
         private void SetDefaultActions()
         {
             // Download, write the AFS4 tiles and install them.
-            this.downloadImageTileCheckBox.Checked = true;
-            this.writeTtcFilesCheckBox.Checked = true;
-            this.writeTthFilesCheckBox.Checked = true;
-            this.installSceneryIntoAFSCheckBox.Checked = true;
+            downloadImageTileCheckBox.Checked = true;
+            writeTtcFilesCheckBox.Checked = true;
+            writeTthFilesCheckBox.Checked = true;
+            installSceneryIntoAFSCheckBox.Checked = true;
 
-            this.downloadImageTileCheckBox.Enabled = false;
-            this.writeTtcFilesCheckBox.Enabled = false;
-            this.writeTthFilesCheckBox.Enabled = false;
-            this.installSceneryIntoAFSCheckBox.Enabled = false;
+            downloadImageTileCheckBox.Enabled = false;
+            writeTtcFilesCheckBox.Enabled = false;
+            writeTthFilesCheckBox.Enabled = false;
+            installSceneryIntoAFSCheckBox.Enabled = false;
         }
 
         private void SetCustomActions()
         {
             var settings = AeroSceneryManager.Instance.Settings;
             // Actions
-            this.downloadImageTileCheckBox.Checked = settings.DownloadImageTiles.Value;
-            this.writeTtcFilesCheckBox.Checked = settings.WriteTtcFiles.Value;
-            this.writeTthFilesCheckBox.Checked = settings.WriteTthFiles.Value;
-            this.installSceneryIntoAFSCheckBox.Checked = settings.InstallScenery.Value;
+            downloadImageTileCheckBox.Checked = settings.DownloadImageTiles.Value;
+            writeTtcFilesCheckBox.Checked = settings.WriteTtcFiles.Value;
+            writeTthFilesCheckBox.Checked = settings.WriteTthFiles.Value;
+            installSceneryIntoAFSCheckBox.Checked = settings.InstallScenery.Value;
 
-            this.downloadImageTileCheckBox.Enabled = true;
-            this.writeTtcFilesCheckBox.Enabled = true;
-            this.writeTthFilesCheckBox.Enabled = true;
-            this.installSceneryIntoAFSCheckBox.Enabled = true;
+            downloadImageTileCheckBox.Enabled = true;
+            writeTtcFilesCheckBox.Enabled = true;
+            writeTthFilesCheckBox.Enabled = true;
+            installSceneryIntoAFSCheckBox.Enabled = true;
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -260,20 +250,20 @@ namespace AeroScenery
         private void ButtonStart_Click(object sender, EventArgs e)
         {
             // Are we currently running actions
-            if (this.ActionsRunning)
+            if (ActionsRunning)
             {
                 // Stop
-                this.mainTabControl.SelectedIndex = 0;
-                this.ActionsRunning = false;
-                this.ResetProgress();
-                this.UnlockUI();
+                mainTabControl.SelectedIndex = 0;
+                ActionsRunning = false;
+                ResetProgress();
+                UnlockUI();
             }
             else
             {
                 // Start
-                this.mainTabControl.SelectedIndex = 1;
-                this.ActionsRunning = true;
-                this.LockUI();
+                mainTabControl.SelectedIndex = 1;
+                ActionsRunning = true;
+                LockUI();
             }
 
 
@@ -282,52 +272,52 @@ namespace AeroScenery
 
         private void LockUI()
         {
-            this.imageSourceComboBox.Enabled = false;
-            this.zoomLevelTrackBar.Enabled = false;
-            this.autoSelectAFSLevelsButton.Enabled = false;
-            this.afsLevelsCheckBoxList.Enabled = false;
-            this.actionSetComboBox.Enabled = false;
-            this.shutdownCheckbox.Enabled = false;
+            imageSourceComboBox.Enabled = false;
+            zoomLevelTrackBar.Enabled = false;
+            autoSelectAFSLevelsButton.Enabled = false;
+            afsLevelsCheckBoxList.Enabled = false;
+            actionSetComboBox.Enabled = false;
+            shutdownCheckbox.Enabled = false;
 
-            this.downloadImageTileCheckBox.Enabled = false;
-            this.writeTtcFilesCheckBox.Enabled = false;
-            this.writeTthFilesCheckBox.Enabled = false;
-            this.installSceneryIntoAFSCheckBox.Enabled = false;
+            downloadImageTileCheckBox.Enabled = false;
+            writeTtcFilesCheckBox.Enabled = false;
+            writeTthFilesCheckBox.Enabled = false;
+            installSceneryIntoAFSCheckBox.Enabled = false;
         }
 
         private void UnlockUI()
         {
-            this.imageSourceComboBox.Enabled = true;
-            this.zoomLevelTrackBar.Enabled = true;
-            this.autoSelectAFSLevelsButton.Enabled = true;
-            this.afsLevelsCheckBoxList.Enabled = true;
-            this.actionSetComboBox.Enabled = true;
+            imageSourceComboBox.Enabled = true;
+            zoomLevelTrackBar.Enabled = true;
+            autoSelectAFSLevelsButton.Enabled = true;
+            afsLevelsCheckBoxList.Enabled = true;
+            actionSetComboBox.Enabled = true;
             //this.shutdownCheckbox.Enabled = true;
 
             // Only re-enable these if run custom actions is selected
             if(AeroSceneryManager.Instance.Settings.ActionSet == ActionSet.Custom)
             {
-                this.downloadImageTileCheckBox.Enabled = true;
-                this.writeTtcFilesCheckBox.Enabled = true;
-                this.writeTthFilesCheckBox.Enabled = true;
-                this.installSceneryIntoAFSCheckBox.Enabled = true;
+                downloadImageTileCheckBox.Enabled = true;
+                writeTtcFilesCheckBox.Enabled = true;
+                writeTthFilesCheckBox.Enabled = true;
+                installSceneryIntoAFSCheckBox.Enabled = true;
             }
         }
 
         private void ResetProgress()
         {
-            this.downloadThreadProgress1.Reset();
-            this.downloadThreadProgress2.Reset();
-            this.downloadThreadProgress3.Reset();
-            this.downloadThreadProgress4.Reset();
-            this.currentActionProgressBar.Value = 0;
+            downloadThreadProgress1.Reset();
+            downloadThreadProgress2.Reset();
+            downloadThreadProgress3.Reset();
+            downloadThreadProgress4.Reset();
+            currentActionProgressBar.Value = 0;
         }
 
         public DownloadThreadProgressControl GetDownloadThreadProgressControl(int downloadThread)
         {
-            if (downloadThread < this.downloadThreadProgressControls.Count)
+            if (downloadThread < downloadThreadProgressControls.Count)
             {
-                return this.downloadThreadProgressControls[downloadThread];
+                return downloadThreadProgressControls[downloadThread];
             }
 
             return null;
@@ -339,35 +329,35 @@ namespace AeroScenery
             double lon = mainMap.FromLocalToLatLng(x, y).Lng;
 
             // Get the grid square for this lat and lon
-            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, this.afsGridSquareSelectionSize);
+            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, afsGridSquareSelectionSize);
 
             gridSquareLabel.Text = gridSquare.Name;
 
             // Set the map overlay of any previously selected grid square to visisble
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                if (this.SelectedAFS2GridSquares.ContainsKey(this.SelectedAFS2GridSquare.Name))
+                if (SelectedAFS2GridSquares.ContainsKey(SelectedAFS2GridSquare.Name))
                 {
-                    var previouslySelectedGridSquare = this.SelectedAFS2GridSquares[this.SelectedAFS2GridSquare.Name];
+                    var previouslySelectedGridSquare = SelectedAFS2GridSquares[SelectedAFS2GridSquare.Name];
                     previouslySelectedGridSquare.GMapOverlay.IsVisibile = true;
                 }
 
             }
 
             // Clear the previous active overlay
-            if (this.activeGridSquareOverlay != null)
+            if (activeGridSquareOverlay != null)
             {
-                this.activeGridSquareOverlay.Clear();
-                this.activeGridSquareOverlay.Dispose();
-                this.activeGridSquareOverlay = null;
+                activeGridSquareOverlay.Clear();
+                activeGridSquareOverlay.Dispose();
+                activeGridSquareOverlay = null;
             }
 
 
             // Is this a grid square that is already selected
-            if (!this.SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
+            if (!SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
             {
                 // Add the selected map overlay but make it invislbe for now
-                var selectedGridSquare = this.gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Selected);
+                var selectedGridSquare = gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Selected);
                 selectedGridSquare.IsVisibile = false;
 
                 // Add the AFS2 Grid Squrea and the GMapOverlay to the selected grid squares dictionary
@@ -375,20 +365,20 @@ namespace AeroScenery
                 gridSquareViewModel.GMapOverlay = selectedGridSquare;
                 gridSquareViewModel.AFS2GridSquare = gridSquare;
 
-                this.SelectedAFS2GridSquares.Add(gridSquare.Name, gridSquareViewModel);
+                SelectedAFS2GridSquares.Add(gridSquare.Name, gridSquareViewModel);
 
                 // Create the active grid square map overlay, let it be visible
-                this.activeGridSquareOverlay = this.gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Active);
+                activeGridSquareOverlay = gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Active);
             }
             else
             {
                 // Create the active grid square map overlay, let it be visible
-                this.activeGridSquareOverlay = this.gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Active);
+                activeGridSquareOverlay = gMapControlManager.DrawGridSquare(gridSquare, GridSquareDisplayType.Active);
             }
 
-            this.SelectedAFS2GridSquare = gridSquare;
-            this.UpdateStatusStrip();
-            this.UpdateToolStrip();
+            SelectedAFS2GridSquare = gridSquare;
+            UpdateStatusStrip();
+            UpdateToolStrip();
 
             log.InfoFormat("Grid square {0} selected", gridSquare.Name);
         }
@@ -399,29 +389,29 @@ namespace AeroScenery
             double lon = mainMap.FromLocalToLatLng(x, y).Lng;
 
             // Get the grid square for this lat and lon
-            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, this.afsGridSquareSelectionSize);
+            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, afsGridSquareSelectionSize);
 
             if (gridSquare != null)
             {
                 // If this grid square is already selected, deselect it
-                if (this.SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
+                if (SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
                 {
-                    var squareAndOverlay = this.SelectedAFS2GridSquares[gridSquare.Name];
+                    var squareAndOverlay = SelectedAFS2GridSquares[gridSquare.Name];
 
                     mainMap.Overlays.Remove(squareAndOverlay.GMapOverlay);
-                    this.SelectedAFS2GridSquares.Remove(gridSquare.Name);
-                    this.SelectedAFS2GridSquare = null;
+                    SelectedAFS2GridSquares.Remove(gridSquare.Name);
+                    SelectedAFS2GridSquare = null;
                 }
 
-                this.SelectedAFS2GridSquare = null;
+                SelectedAFS2GridSquare = null;
                 gridSquareLabel.Text = "";
 
-                this.activeGridSquareOverlay.Clear();
-                this.activeGridSquareOverlay.Dispose();
-                this.activeGridSquareOverlay = null;
+                activeGridSquareOverlay.Clear();
+                activeGridSquareOverlay.Dispose();
+                activeGridSquareOverlay = null;
 
-                this.UpdateStatusStrip();
-                this.UpdateToolStrip();
+                UpdateStatusStrip();
+                UpdateToolStrip();
             }
 
         }
@@ -431,112 +421,112 @@ namespace AeroScenery
         /// </summary>
         private void ClearAllSelectedAFSGridSquares()
         {
-            foreach (var gridSquare in this.SelectedAFS2GridSquares.Values)
+            foreach (var gridSquare in SelectedAFS2GridSquares.Values)
             {
                 mainMap.Overlays.Remove(gridSquare.GMapOverlay);
             }
 
 
-            if (this.activeGridSquareOverlay != null)
+            if (activeGridSquareOverlay != null)
             {
-                this.activeGridSquareOverlay.Clear();
-                this.activeGridSquareOverlay.Dispose();
-                this.activeGridSquareOverlay = null;
+                activeGridSquareOverlay.Clear();
+                activeGridSquareOverlay.Dispose();
+                activeGridSquareOverlay = null;
             }
 
             mainMap.Refresh();
 
-            this.SelectedAFS2GridSquares.Clear();
-            this.SelectedAFS2GridSquare = null;
+            SelectedAFS2GridSquares.Clear();
+            SelectedAFS2GridSquare = null;
 
-            this.UpdateStatusStrip();
+            UpdateStatusStrip();
         }
 
 
         private void UpdateStatusStrip()
         {
-            if (this.SelectedAFS2GridSquares.Count == 1)
+            if (SelectedAFS2GridSquares.Count == 1)
             {
-                this.statusStripLabel1.Text = String.Format("1 Grid Square Selected");
+                statusStripLabel1.Text = String.Format("1 Grid Square Selected");
             }
             else
             {
-                this.statusStripLabel1.Text = String.Format("{0} Grid Squares Selected", this.SelectedAFS2GridSquares.Count);
+                statusStripLabel1.Text = String.Format("{0} Grid Squares Selected", SelectedAFS2GridSquares.Count);
             }
 
-            if (this.SelectedAFS2GridSquares.Count > 0)
+            if (SelectedAFS2GridSquares.Count > 0)
             {
-                this.startStopButton.Enabled = true;
+                startStopButton.Enabled = true;
             }
             else
             {
-                this.startStopButton.Enabled = false;
+                startStopButton.Enabled = false;
             }
 
         }
 
         private void UpdateToolStrip()
         {
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                if (!this.DownloadedAFS2GridSquares.ContainsKey(this.SelectedAFS2GridSquare.Name))
+                if (!DownloadedAFS2GridSquares.ContainsKey(SelectedAFS2GridSquare.Name))
                 {
-                    this.toolStripDownloadedLabel.Text = "Not Downloaded";
+                    toolStripDownloadedLabel.Text = "Not Downloaded";
                     toolStripDownloadedLabel.Image = imageList1.Images[0];
                     resetSquareToolStripButton.Enabled = false;
                 }
                 else
                 {
-                    this.toolStripDownloadedLabel.Text = "Downloaded";
+                    toolStripDownloadedLabel.Text = "Downloaded";
                     toolStripDownloadedLabel.Image = imageList1.Images[1];
                     resetSquareToolStripButton.Enabled = true;
                 }
             }
 
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                this.openImageFolderToolstripButton.Enabled = true;
-                this.deleteImagesToolStripButton.Enabled = true;
-                this.openMapToolStripDropDownButton.Enabled = true;
-                this.installSceneryToolStripButton.Enabled = true;
+                openImageFolderToolstripButton.Enabled = true;
+                deleteImagesToolStripButton.Enabled = true;
+                openMapToolStripDropDownButton.Enabled = true;
+                installSceneryToolStripButton.Enabled = true;
             }
             else
             {
-                this.openImageFolderToolstripButton.Enabled = false;
-                this.deleteImagesToolStripButton.Enabled = false;
-                this.openMapToolStripDropDownButton.Enabled = false;
-                this.installSceneryToolStripButton.Enabled = false;
+                openImageFolderToolstripButton.Enabled = false;
+                deleteImagesToolStripButton.Enabled = false;
+                openMapToolStripDropDownButton.Enabled = false;
+                installSceneryToolStripButton.Enabled = false;
             }
 
         }
 
         public void LoadDownloadedGridSquares()
         {
-            var gridSquares = this.dataRepository.GetAllGridSquares();
+            var gridSquares = dataRepository.GetAllGridSquares();
 
             foreach (GridSquare gridSquare in gridSquares)
             {
-                var afs2GridSqure = this.gridSquareMapper.ToAFS2GridSquare(gridSquare);
-                var polygonOverlay = this.gMapControlManager.DrawGridSquare(afs2GridSqure, GridSquareDisplayType.Downloaded);
+                var afs2GridSqure = gridSquareMapper.ToAFS2GridSquare(gridSquare);
+                var polygonOverlay = gMapControlManager.DrawGridSquare(afs2GridSqure, GridSquareDisplayType.Downloaded);
 
                 var gridSquareViewModel = new GridSquareViewModel();
                 gridSquareViewModel.GMapOverlay = polygonOverlay;
                 gridSquareViewModel.AFS2GridSquare = afs2GridSqure;
 
-                this.DownloadedAFS2GridSquares[afs2GridSqure.Name] = gridSquareViewModel;
+                DownloadedAFS2GridSquares[afs2GridSqure.Name] = gridSquareViewModel;
 
             }
         }
 
         public void AddDownloadedGridSquare(AFS2GridSquare afs2GridSqure)
         {
-            var polygonOverlay = this.gMapControlManager.DrawGridSquare(afs2GridSqure, GridSquareDisplayType.Downloaded);
+            var polygonOverlay = gMapControlManager.DrawGridSquare(afs2GridSqure, GridSquareDisplayType.Downloaded);
 
             var gridSquareViewModel = new GridSquareViewModel();
             gridSquareViewModel.GMapOverlay = polygonOverlay;
             gridSquareViewModel.AFS2GridSquare = afs2GridSqure;
 
-            this.DownloadedAFS2GridSquares[afs2GridSqure.Name] = gridSquareViewModel;
+            DownloadedAFS2GridSquares[afs2GridSqure.Name] = gridSquareViewModel;
 
         }
 
@@ -556,24 +546,24 @@ namespace AeroScenery
         {
             if (e.Button == System.Windows.Forms.MouseButtons.Left)
             {
-                this.mapMouseDownLocation = new AeroScenery.Common.Point(e.X, e.Y);
+                mapMouseDownLocation = new AeroScenery.Common.Point(e.X, e.Y);
             }
         }
 
         private void MainMap_MouseUp(object sender, MouseEventArgs e)
         {
-            if (this.mapMouseDownLocation != null && e.Button == System.Windows.Forms.MouseButtons.Left)
+            if (mapMouseDownLocation != null && e.Button == System.Windows.Forms.MouseButtons.Left)
             {
                 var mouseUpLocation = new System.Drawing.Point(e.X, e.Y);
 
-                var dx = Math.Abs(mouseUpLocation.X - this.mapMouseDownLocation.X);
-                var dy = Math.Abs(mouseUpLocation.Y - this.mapMouseDownLocation.Y);
+                var dx = Math.Abs(mouseUpLocation.X - mapMouseDownLocation.X);
+                var dy = Math.Abs(mouseUpLocation.Y - mapMouseDownLocation.Y);
 
                 // If there was little movement it was probably meant as a click
                 // rather than a drag
                 if (dx < 10 && dy < 10)
                 {
-                    this.SelectAFSGridSquare(e.X, e.Y);
+                    SelectAFSGridSquare(e.X, e.Y);
                 }
             }
 
@@ -582,17 +572,17 @@ namespace AeroScenery
         private void mainMap_DoubleClick(object sender, EventArgs e)
         {
             var evt = (MouseEventArgs)e;
-            this.mapMouseDownLocation = null;
+            mapMouseDownLocation = null;
 
             double lat = mainMap.FromLocalToLatLng(evt.X, evt.Y).Lat;
             double lon = mainMap.FromLocalToLatLng(evt.X, evt.Y).Lng;
 
             // Get the grid square for this lat and lon
-            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, this.afsGridSquareSelectionSize);
+            var gridSquare = afs2Grid.GetGridSquareAtLatLon(lat, lon, afsGridSquareSelectionSize);
 
-            if (this.SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
+            if (SelectedAFS2GridSquares.ContainsKey(gridSquare.Name))
             {
-                this.DeselectAFSGridSquare(evt.X, evt.Y);
+                DeselectAFSGridSquare(evt.X, evt.Y);
             }
 
 
@@ -600,9 +590,9 @@ namespace AeroScenery
 
         private void openInGoogleMapsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                var selectedGridSquare = this.SelectedAFS2GridSquare;
+                var selectedGridSquare = SelectedAFS2GridSquare;
                 var googleMapsUrl = "https://www.google.com/maps/@{0},{1},60000m/data=!3m1!1e3";
 
                 string latStr = selectedGridSquare.GetCenter().Lat.ToString("#.####################", CultureInfo.InvariantCulture);
@@ -614,9 +604,9 @@ namespace AeroScenery
 
         private void openInBingMApsToolStripMenuItem_Click(object sender, EventArgs e)
         {       
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                var selectedGridSquare = this.SelectedAFS2GridSquare;
+                var selectedGridSquare = SelectedAFS2GridSquare;
                 var bingMapsUrl = "https://www.bing.com/maps/default.aspx?cp={0}~{1}&lvl=10&style=h";
 
                 string latStr = selectedGridSquare.GetCenter().Lat.ToString("#.####################", CultureInfo.InvariantCulture);
@@ -629,9 +619,9 @@ namespace AeroScenery
 
         private void openImageFolderToolstripButton_Click(object sender, EventArgs e)
         {
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + this.SelectedAFS2GridSquare.Name;
+                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + SelectedAFS2GridSquare.Name;
 
                 if (Directory.Exists(gridSquareDirectory))
                 {
@@ -644,7 +634,7 @@ namespace AeroScenery
                 }
                 else
                 {
-                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", this.SelectedAFS2GridSquare.Name), 
+                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", SelectedAFS2GridSquare.Name), 
                         "AeroScenery", 
                         MessageBoxIcon.Information);
 
@@ -655,9 +645,9 @@ namespace AeroScenery
 
         private async void deleteImagesToolStripButton_ClickAsync(object sender, EventArgs e)
         {
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + this.SelectedAFS2GridSquare.Name;
+                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + SelectedAFS2GridSquare.Name;
 
                 if (Directory.Exists(gridSquareDirectory))
                 {
@@ -666,7 +656,7 @@ namespace AeroScenery
                         var result = deleteSquareOptionsForm.ShowDialog();
                         if (result == DialogResult.OK)
                         {
-                            var deleteTask = this.fileManager.DeleteGridSquareFilesAsync(gridSquareDirectory, deleteSquareOptionsForm.DeleteMapImageTiles, deleteSquareOptionsForm.DeleteStitchedImages,
+                            var deleteTask = fileManager.DeleteGridSquareFilesAsync(gridSquareDirectory, deleteSquareOptionsForm.DeleteMapImageTiles, deleteSquareOptionsForm.DeleteStitchedImages,
                                 deleteSquareOptionsForm.DeleteGeoconvertRawImages, deleteSquareOptionsForm.DeleteTTCFiles);
 
                             var fileOperationProgressForm = new FileOperationProgressForm();
@@ -682,7 +672,7 @@ namespace AeroScenery
                 }
                 else
                 {
-                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", this.SelectedAFS2GridSquare.Name),
+                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", SelectedAFS2GridSquare.Name),
                         "AeroScenery",
                         MessageBoxIcon.Information);
 
@@ -695,7 +685,7 @@ namespace AeroScenery
         {
             var settings = AeroSceneryManager.Instance.Settings;
 
-            switch(this.imageSourceComboBox.SelectedIndex)
+            switch(imageSourceComboBox.SelectedIndex)
             {
                 // Bing
                 case 0:
@@ -716,19 +706,19 @@ namespace AeroScenery
 
         private void actionSetComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (this.uiSetFromSettings)
+            if (uiSetFromSettings)
             {
-                switch (this.actionSetComboBox.SelectedIndex)
+                switch (actionSetComboBox.SelectedIndex)
                 {
                     // Default
                     case 0:
                         AeroSceneryManager.Instance.Settings.ActionSet = Common.ActionSet.Default;
-                        this.SetDefaultActions();
+                        SetDefaultActions();
                         break;
                     // Custom
                     case 1:
                         AeroSceneryManager.Instance.Settings.ActionSet = Common.ActionSet.Custom;
-                        this.SetCustomActions();
+                        SetCustomActions();
                         break;
                 }
 
@@ -741,7 +731,7 @@ namespace AeroScenery
         {
             double metersPerPixel = 0;
 
-            switch (this.zoomLevelTrackBar.Value)
+            switch (zoomLevelTrackBar.Value)
             {
                 case 12:
                     metersPerPixel = 38.2185;
@@ -772,13 +762,13 @@ namespace AeroScenery
                     break;
             }
 
-            this.zoomLevelLabel.Text = String.Format("{0} - {1} meters/pixel", this.zoomLevelTrackBar.Value, metersPerPixel.ToString("0.000"));
+            zoomLevelLabel.Text = String.Format("{0} - {1} meters/pixel", zoomLevelTrackBar.Value, metersPerPixel.ToString("0.000"));
         }
 
         private void zoomLevelTrackBar_Scroll(object sender, EventArgs e)
         {
-            this.setZoomLevelLabelText();
-            AeroSceneryManager.Instance.Settings.ZoomLevel = this.zoomLevelTrackBar.Value;
+            setZoomLevelLabelText();
+            AeroSceneryManager.Instance.Settings.ZoomLevel = zoomLevelTrackBar.Value;
             AeroSceneryManager.Instance.SaveSettings();
         }
 
@@ -789,7 +779,7 @@ namespace AeroScenery
                 var settings = AeroSceneryManager.Instance.Settings;
 
                 //var checkedLevel = e.Index + 9;
-                var afsLevel = (AFSLevel)this.afsLevelsCheckBoxList.Items[e.Index];                
+                var afsLevel = (AFSLevel)afsLevelsCheckBoxList.Items[e.Index];                
                 var checkedLevel = afsLevel.Level;
 
                 if (e.NewValue == CheckState.Checked)
@@ -802,7 +792,7 @@ namespace AeroScenery
                 }
 
                 // Don't let anyone select levels that are smaller than the grid square selection size
-                if (checkedLevel < this.afsGridSquareSelectionSize)
+                if (checkedLevel < afsGridSquareSelectionSize)
                 {
                     e.NewValue = e.CurrentValue;
 
@@ -862,37 +852,37 @@ namespace AeroScenery
 
         public void UpdateParentTaskLabel(string parentTask)
         {
-            this.parentTaskLabel.Text = parentTask;
+            parentTaskLabel.Text = parentTask;
         }
 
         public void UpdateChildTaskLabel(string childTask)
         {
-            this.childTaskLabel.Text = childTask;
+            childTaskLabel.Text = childTask;
         }
 
         public void UpdateTaskLabels(string parentTask, string childTask)
         {
-            this.parentTaskLabel.Text = parentTask;
-            this.childTaskLabel.Text = childTask;
+            parentTaskLabel.Text = parentTask;
+            childTaskLabel.Text = childTask;
         }
 
         public bool ActionsRunning
         {
             get
             {
-                return this.actionsRunning;
+                return actionsRunning;
             }
             set
             {
-                this.actionsRunning = value;
+                actionsRunning = value;
 
-                if (this.actionsRunning)
+                if (actionsRunning)
                 {
-                    this.startStopButton.Text = "Stop";
+                    startStopButton.Text = "Stop";
                 }
                 else
                 {
-                    this.startStopButton.Text = "Start";
+                    startStopButton.Text = "Start";
                 }
             }
         }
@@ -911,19 +901,19 @@ namespace AeroScenery
 
             if (result == DialogResult.Yes)
             {
-                if (this.SelectedAFS2GridSquare != null)
+                if (SelectedAFS2GridSquare != null)
                 {
-                    if (this.DownloadedAFS2GridSquares.ContainsKey(this.SelectedAFS2GridSquare.Name))
+                    if (DownloadedAFS2GridSquares.ContainsKey(SelectedAFS2GridSquare.Name))
                     {
-                        ResetGridSquare(this, this.SelectedAFS2GridSquare.Name);
+                        ResetGridSquare(this, SelectedAFS2GridSquare.Name);
 
-                        var downloadedGridSquare = this.DownloadedAFS2GridSquares[this.SelectedAFS2GridSquare.Name];
+                        var downloadedGridSquare = DownloadedAFS2GridSquares[SelectedAFS2GridSquare.Name];
                         downloadedGridSquare.GMapOverlay.Clear();
                         downloadedGridSquare.GMapOverlay.Dispose();
 
-                        this.DownloadedAFS2GridSquares.Remove(this.SelectedAFS2GridSquare.Name);
+                        DownloadedAFS2GridSquares.Remove(SelectedAFS2GridSquare.Name);
 
-                        var selectedGridSquare = this.SelectedAFS2GridSquares[this.SelectedAFS2GridSquare.Name];
+                        var selectedGridSquare = SelectedAFS2GridSquares[SelectedAFS2GridSquare.Name];
 
                         if (selectedGridSquare != null)
                         {
@@ -931,17 +921,17 @@ namespace AeroScenery
                             selectedGridSquare.GMapOverlay.Dispose();
                             selectedGridSquare.GMapOverlay = null;
 
-                            this.SelectedAFS2GridSquares.Remove(this.SelectedAFS2GridSquare.Name);
+                            SelectedAFS2GridSquares.Remove(SelectedAFS2GridSquare.Name);
                         }
 
-                        this.SelectedAFS2GridSquare = null;
+                        SelectedAFS2GridSquare = null;
                         gridSquareLabel.Text = "";
 
-                        this.activeGridSquareOverlay.Clear();
-                        this.activeGridSquareOverlay.Dispose();
-                        this.activeGridSquareOverlay = null;
+                        activeGridSquareOverlay.Clear();
+                        activeGridSquareOverlay.Dispose();
+                        activeGridSquareOverlay = null;
 
-                        this.UpdateStatusStrip();
+                        UpdateStatusStrip();
 
                     }
                 }
@@ -952,21 +942,21 @@ namespace AeroScenery
         {
             get
             {
-                return this.currentActionProgressBar.Value;
+                return currentActionProgressBar.Value;
             }
             set
             {
-                this.currentActionProgressBar.Value = value;
+                currentActionProgressBar.Value = value;
             }
         }
 
         public void ActionsComplete()
         {
-            this.mainTabControl.SelectedIndex = 0;
-            this.ActionsRunning = false;
-            this.ResetProgress();
-            this.UnlockUI();
-            this.childTaskLabel.Text = "Finished";
+            mainTabControl.SelectedIndex = 0;
+            ActionsRunning = false;
+            ResetProgress();
+            UnlockUI();
+            childTaskLabel.Text = "Finished";
         }
 
         private void gridSquareSelectionSizeToolstripCombo_SelectedIndexChanged(object sender, EventArgs e)
@@ -975,73 +965,73 @@ namespace AeroScenery
 
             // If any grid squares are selected and the message hasn't been show before,
             // show a message to say that the selection will be lost when changing size
-            if (this.SelectedAFS2GridSquares.Count() > 0 && this.shownSelectionSizeChangeInfo)
+            if (SelectedAFS2GridSquares.Count() > 0 && shownSelectionSizeChangeInfo)
             {
                 var messageBox = new CustomMessageBox("Changing the grid square selection size removes any current selections.\nAeroScenery can only process one size of grid square per run.",
                     "AeroScenery", MessageBoxIcon.Information);
 
                 messageBox.ShowDialog();
 
-                this.shownSelectionSizeChangeInfo = false;
+                shownSelectionSizeChangeInfo = false;
             }
 
             int? minAFSLevel = null;
 
-            switch (this.gridSquareSelectionSizeToolstripCombo.SelectedIndex)
+            switch (gridSquareSelectionSizeToolstripCombo.SelectedIndex)
             {
                 // 9
                 case 0:
-                    this.afsGridSquareSelectionSize = 9;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 9;
+                    ClearAllSelectedAFSGridSquares();
                     break;
 
                 // 10
                 case 1:
-                    this.afsGridSquareSelectionSize = 10;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 10;
+                    ClearAllSelectedAFSGridSquares();
                     minAFSLevel = 10;
                     break;
 
                 // 11
                 case 2:
-                    this.afsGridSquareSelectionSize = 11;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 11;
+                    ClearAllSelectedAFSGridSquares();
                     minAFSLevel = 11;
                     break;
 
                 // 12
                 case 3:
-                    this.afsGridSquareSelectionSize = 12;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 12;
+                    ClearAllSelectedAFSGridSquares();
                     minAFSLevel = 12;
                     break;
 
                 // 13
                 case 4:
-                    this.afsGridSquareSelectionSize = 13;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 13;
+                    ClearAllSelectedAFSGridSquares();
                     minAFSLevel = 13;
                     break;
 
                 // 14
                 case 5:
-                    this.afsGridSquareSelectionSize = 14;
-                    this.ClearAllSelectedAFSGridSquares();
+                    afsGridSquareSelectionSize = 14;
+                    ClearAllSelectedAFSGridSquares();
                     minAFSLevel = 14;
                     break;
             }
 
             if (minAFSLevel.HasValue)
             {
-                this.processCheckBoxListEvents = false;
+                processCheckBoxListEvents = false;
 
-                for (int index = 0; index < this.afsLevelsCheckBoxList.Items.Count; ++index)
+                for (int index = 0; index < afsLevelsCheckBoxList.Items.Count; ++index)
                 {
-                    var afsLevel = (AFSLevel)this.afsLevelsCheckBoxList.Items[index];
+                    var afsLevel = (AFSLevel)afsLevelsCheckBoxList.Items[index];
 
                     if (afsLevel.Level < minAFSLevel.Value)
                     {
-                        this.afsLevelsCheckBoxList.SetItemChecked(index, false);
+                        afsLevelsCheckBoxList.SetItemChecked(index, false);
                         afsLevel.IsChecked = false;
                         settings.AFSLevelsToGenerate.Remove(afsLevel.Level);
                     }
@@ -1049,7 +1039,7 @@ namespace AeroScenery
 
                 AeroSceneryManager.Instance.SaveSettings();
 
-                this.processCheckBoxListEvents = true;
+                processCheckBoxListEvents = true;
             }
 
 
@@ -1061,7 +1051,7 @@ namespace AeroScenery
 
             List<int> afsLevels = new List<int>();
 
-            switch (this.afsGridSquareSelectionSize)
+            switch (afsGridSquareSelectionSize)
             {
                 case 9:
 
@@ -1165,7 +1155,7 @@ namespace AeroScenery
                     break;
             }
 
-            this.SetAFSLevels(afsLevels);
+            SetAFSLevels(afsLevels);
         }
 
         private void SetAFSLevels(List<int> afsLevels)
@@ -1197,13 +1187,13 @@ namespace AeroScenery
 
         private void MainMap_OnMapZoomChanged()
         {
-            AeroSceneryManager.Instance.Settings.MapControlLastZoomLevel = Convert.ToInt32(this.mainMap.Zoom);
+            AeroSceneryManager.Instance.Settings.MapControlLastZoomLevel = Convert.ToInt32(mainMap.Zoom);
         }
 
         private void MainMap_OnMapDrag()
         {
-            AeroSceneryManager.Instance.Settings.MapControlLastX = this.mainMap.Position.Lat;
-            AeroSceneryManager.Instance.Settings.MapControlLastY = this.mainMap.Position.Lng;
+            AeroSceneryManager.Instance.Settings.MapControlLastX = mainMap.Position.Lat;
+            AeroSceneryManager.Instance.Settings.MapControlLastY = mainMap.Position.Lng;
         }
 
         private void hybridToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1216,29 +1206,29 @@ namespace AeroScenery
             switch(e.ClickedItem.Tag)
             {
                 case "GoogleHybrid":
-                    this.mainMap.MapProvider = GMapProviders.GoogleHybridMap;
+                    mainMap.MapProvider = GMapProviders.GoogleHybridMap;
                     break;
                 case "GoogleSatellite":
-                    this.mainMap.MapProvider = GMapProviders.GoogleSatelliteMap;
+                    mainMap.MapProvider = GMapProviders.GoogleSatelliteMap;
                     break;
                 case "GoogleStandard":
-                    this.mainMap.MapProvider = GMapProviders.GoogleMap;
+                    mainMap.MapProvider = GMapProviders.GoogleMap;
                     break;
                 case "BingHybrid":
-                    this.mainMap.MapProvider = GMapProviders.BingHybridMap;
+                    mainMap.MapProvider = GMapProviders.BingHybridMap;
                     break;
                 case "BingSatellite":
-                    this.mainMap.MapProvider = GMapProviders.BingSatelliteMap;
+                    mainMap.MapProvider = GMapProviders.BingSatelliteMap;
                     break;
                 case "BingStandard":
-                    this.mainMap.MapProvider = GMapProviders.BingMap;
+                    mainMap.MapProvider = GMapProviders.BingMap;
                     break;
                 case "OpenStreetMap":
-                    this.mainMap.MapProvider = GMapProviders.OpenStreetMap;
+                    mainMap.MapProvider = GMapProviders.OpenStreetMap;
                     break;
             }
 
-            var mapProviderName = this.mainMap.MapProvider.GetType();
+            var mapProviderName = mainMap.MapProvider.GetType();
             AeroSceneryManager.Instance.Settings.MapControlLastMapType = mapProviderName.Name.Replace("Provider", "");
         }
 
@@ -1258,7 +1248,7 @@ namespace AeroScenery
 
         private void afsLevelsCheckBoxList_Leave(object sender, EventArgs e)
         {
-            this.afsLevelsCheckBoxList.ClearSelected();
+            afsLevelsCheckBoxList.ClearSelected();
         }
 
         private void sideTabControl_Selecting(object sender, TabControlCancelEventArgs e)
@@ -1272,23 +1262,23 @@ namespace AeroScenery
 
         private async void InstallSceneryToolStripButton_ClickAsync(object sender, EventArgs e)
         {
-            if (this.SelectedAFS2GridSquare != null)
+            if (SelectedAFS2GridSquare != null)
             {
-                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + this.SelectedAFS2GridSquare.Name;
+                var gridSquareDirectory = AeroSceneryManager.Instance.Settings.WorkingDirectory + SelectedAFS2GridSquare.Name;
 
                 if (Directory.Exists(gridSquareDirectory))
                 {
-                    var result = this.sceneryInstaller.ConfirmSceneryInstallation(this.SelectedAFS2GridSquare);
+                    var result = sceneryInstaller.ConfirmSceneryInstallation(SelectedAFS2GridSquare);
 
                     if (result == DialogResult.Yes)
                     {
                         var tileFiles = new List<string>();
 
-                        var duplicateResult = this.sceneryInstaller.CheckForDuplicateTiles(this.SelectedAFS2GridSquare, out tileFiles);
+                        var duplicateResult = sceneryInstaller.CheckForDuplicateTiles(SelectedAFS2GridSquare, out tileFiles);
 
                         if (tileFiles.Count == 0)
                         {
-                            var noTilesMessageBox = new CustomMessageBox(String.Format("There are no TTC or TTH files for grid square {0} yet. Write them first (Write TTC Files, Write TTH Files).", this.SelectedAFS2GridSquare.Name),
+                            var noTilesMessageBox = new CustomMessageBox(String.Format("There are no TTC or TTH files for grid square {0} yet. Write them first (Write TTC Files, Write TTH Files).", SelectedAFS2GridSquare.Name),
                                 "AeroScenery",
                                 MessageBoxIcon.Information);
 
@@ -1296,7 +1286,7 @@ namespace AeroScenery
                         }
                         else if (duplicateResult == null || duplicateResult == DialogResult.OK)
                         {
-                            var installTask = this.sceneryInstaller.InstallSceneryAsync(tileFiles);
+                            var installTask = sceneryInstaller.InstallSceneryAsync(tileFiles);
 
                             var fileOperationProgressForm = new FileOperationProgressForm();
                             fileOperationProgressForm.MessageText = "Installing Scenery";
@@ -1316,7 +1306,7 @@ namespace AeroScenery
                 }
                 else
                 {
-                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", this.SelectedAFS2GridSquare.Name),
+                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", SelectedAFS2GridSquare.Name),
                         "AeroScenery",
                         MessageBoxIcon.Information);
 

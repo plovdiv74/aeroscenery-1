@@ -165,8 +165,8 @@ namespace AeroScenery.AFS4
         {
             double pixelSpan = tile.Span / (double)Side;
             double metresPerPixel = MetresPerPixel(tile);
-            double keepPixels = Math.Max(0, this.KeepMetres) / metresPerPixel;
-            double fadePixels = Math.Max(0, this.FadeMetres) / metresPerPixel;
+            double keepPixels = Math.Max(0, KeepMetres) / metresPerPixel;
+            double fadePixels = Math.Max(0, FadeMetres) / metresPerPixel;
             double bandPixels = keepPixels + fadePixels;
 
             // The land mask with a margin as wide as the band, so the distance to land sees across the tile's edges.
@@ -176,7 +176,7 @@ namespace AeroScenery.AFS4
             var land = new bool[size * size];
             bool anyLand = false;
             double extent = size * pixelSpan;
-            foreach (var polygon in this.polygons)
+            foreach (var polygon in polygons)
             {
                 if (polygon.MaxX < originX || polygon.MinX > originX + extent || polygon.MaxY < originY || polygon.MinY > originY + extent)
                 {

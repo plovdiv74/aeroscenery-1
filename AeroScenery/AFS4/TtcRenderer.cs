@@ -47,11 +47,11 @@ namespace AeroScenery.AFS4
 
         public TileImage(byte[] rgb, byte[] coverage)
         {
-            this.Rgb = rgb;
-            this.Coverage = coverage;
+            Rgb = rgb;
+            Coverage = coverage;
         }
 
-        public bool IsEmpty { get { return this.Rgb == null; } }
+        public bool IsEmpty { get { return Rgb == null; } }
     }
 
     /// <summary>
@@ -112,7 +112,7 @@ namespace AeroScenery.AFS4
                 return result;
             }
 
-            int baseLevel = Math.Max(FinestLevel(this.source.Zoom), selected.Max());
+            int baseLevel = Math.Max(FinestLevel(source.Zoom), selected.Max());
             result.BaseLevel = baseLevel;
             var state = new RenderState
             {
@@ -124,7 +124,7 @@ namespace AeroScenery.AFS4
                 Report = new TtcRendererProgress { BaseTilesTotal = 1 << (2 * (baseLevel - square.Level)) },
             };
 
-            Directory.CreateDirectory(this.outputDirectory);
+            Directory.CreateDirectory(outputDirectory);
             Build(square, state);
             return result;
         }
@@ -187,7 +187,7 @@ namespace AeroScenery.AFS4
                     state.Result.NoImagery.Add(tile.Name());
 
                     // A tile written by an earlier run (before the sea mask, say) would otherwise be installed again.
-                    var stale = Path.Combine(this.outputDirectory, tile.Name() + ".ttc");
+                    var stale = Path.Combine(outputDirectory, tile.Name() + ".ttc");
                     if (File.Exists(stale))
                     {
                         File.Delete(stale);
@@ -195,7 +195,7 @@ namespace AeroScenery.AFS4
                 }
                 else
                 {
-                    var path = Path.Combine(this.outputDirectory, tile.Name() + ".ttc");
+                    var path = Path.Combine(outputDirectory, tile.Name() + ".ttc");
                     TtcWriter.Write(path, image.Rgb, image.Coverage);
                     state.Result.Written.Add(path);
                 }
@@ -257,7 +257,7 @@ namespace AeroScenery.AFS4
 
         private TileImage RenderFromSource(AfsTile tile, TtcRendererResult result)
         {
-            int zoom = this.source.Zoom;
+            int zoom = source.Zoom;
             double pixelSpan = (double)tile.Span / Side;
 
             // Sample positions in source pixels, where an integer is a pixel centre: x per column, y per row.
@@ -273,14 +273,14 @@ namespace AeroScenery.AFS4
             long x0 = (long)Math.Floor(u[0]), x1 = (long)Math.Floor(u[Side - 1]) + 1;
             long y0 = (long)Math.Floor(v[Side - 1]), y1 = (long)Math.Floor(v[0]) + 1;
             // A tile that is all open sea isn't written (Aerofly's own sea shows), and needs no imagery.
-            var sea = this.seaFade == null ? null : this.seaFade(tile);
+            var sea = seaFade == null ? null : seaFade(tile);
             if (sea != null && Array.TrueForAll(sea, f => f == 255))
             {
                 return TileImage.Empty;
             }
 
-            byte seaR = this.seaColour[0], seaG = this.seaColour[1], seaB = this.seaColour[2];
-            var window = this.source.Load((int)(x0 >> 8), (int)(y0 >> 8), (int)(x1 >> 8), (int)(y1 >> 8));
+            byte seaR = seaColour[0], seaG = seaColour[1], seaB = seaColour[2];
+            var window = source.Load((int)(x0 >> 8), (int)(y0 >> 8), (int)(x1 >> 8), (int)(y1 >> 8));
 
             var image = new byte[Side * Side * 3];
             var alpha = new byte[Side * Side];
@@ -376,7 +376,7 @@ namespace AeroScenery.AFS4
             {
                 lock (result)
                 {
-                    foreach (var name in window.MissingTiles(this.source))
+                    foreach (var name in window.MissingTiles(source))
                     {
                         result.MissingSourceTiles.Add(name);
                     }

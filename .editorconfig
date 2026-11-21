@@ -1,0 +1,8 @@
+root = true
+
+[*.cs]
+# No 'this.' where it isn't needed (IDE0003). Fix all: dotnet format style AeroScenery.sln --diagnostics IDE0003 --severity info
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion

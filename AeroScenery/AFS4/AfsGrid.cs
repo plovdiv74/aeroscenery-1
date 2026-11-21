@@ -57,28 +57,28 @@ namespace AeroScenery.AFS4
                 throw new ArgumentException(String.Format("({0:x}, {1:x}) isn't the corner of a level {2} tile", x, y, level));
             }
 
-            this.Level = level;
-            this.X = x;
-            this.Y = y;
+            Level = level;
+            X = x;
+            Y = y;
         }
 
         public int Span
         {
-            get { return 0x10000 >> this.Level; }
+            get { return 0x10000 >> Level; }
         }
 
-        public double WestLongitude { get { return AfsGrid.Lon(this.X); } }
-        public double EastLongitude { get { return AfsGrid.Lon(this.X + this.Span); } }
-        public double SouthLatitude { get { return AfsGrid.Lat(this.Y); } }
-        public double NorthLatitude { get { return AfsGrid.Lat(this.Y + this.Span); } }
+        public double WestLongitude { get { return AfsGrid.Lon(X); } }
+        public double EastLongitude { get { return AfsGrid.Lon(X + Span); } }
+        public double SouthLatitude { get { return AfsGrid.Lat(Y); } }
+        public double NorthLatitude { get { return AfsGrid.Lat(Y + Span); } }
 
         /// <summary>
         /// The child tile one level finer: cx = 0 west, 1 east; cy = 0 south, 1 north.
         /// </summary>
         public AfsTile Child(int cx, int cy)
         {
-            int half = this.Span / 2;
-            return new AfsTile(this.Level + 1, this.X + cx * half, this.Y + cy * half);
+            int half = Span / 2;
+            return new AfsTile(Level + 1, X + cx * half, Y + cy * half);
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace AeroScenery.AFS4
 
         public string Name(string prefix = "map")
         {
-            return String.Format(CultureInfo.InvariantCulture, "{0}_{1:00}_{2:x4}_{3:x4}", prefix, this.Level, this.X, this.Y);
+            return String.Format(CultureInfo.InvariantCulture, "{0}_{1:00}_{2:x4}_{3:x4}", prefix, Level, X, Y);
         }
 
         public override string ToString()
@@ -111,7 +111,7 @@ namespace AeroScenery.AFS4
 
         public bool Equals(AfsTile other)
         {
-            return this.Level == other.Level && this.X == other.X && this.Y == other.Y;
+            return Level == other.Level && X == other.X && Y == other.Y;
         }
 
         public override bool Equals(object obj)
@@ -121,7 +121,7 @@ namespace AeroScenery.AFS4
 
         public override int GetHashCode()
         {
-            return (this.Level << 28) ^ (this.X << 14) ^ this.Y;
+            return (Level << 28) ^ (X << 14) ^ Y;
         }
     }
 }

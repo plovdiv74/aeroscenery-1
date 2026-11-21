@@ -1,9 +1,5 @@
 ﻿using AeroScenery.OrthoPhotoSources;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AeroScenery.Common
 {
@@ -17,7 +13,7 @@ namespace AeroScenery.Common
     {
         public Settings()
         {
-            this.OrthophotoSourceSettings = new OrthophotoSourceSettings();
+            OrthophotoSourceSettings = new OrthophotoSourceSettings();
         }
 
         public string AFS2Directory { get; set; }

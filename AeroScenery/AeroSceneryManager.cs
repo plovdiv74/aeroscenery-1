@@ -4,19 +4,16 @@ using AeroScenery.Common;
 using AeroScenery.Controls;
 using AeroScenery.Data;
 using AeroScenery.Data.Mappers;
-using AeroScenery.Data.Models;
 using AeroScenery.Download;
 using AeroScenery.FileManagement;
 using AeroScenery.OrthophotoSources;
 using AeroScenery.OrthoPhotoSources;
-using AeroScenery.UI;
 using log4net;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -67,7 +64,7 @@ namespace AeroScenery
         {
             get
             {
-                return this.settings;
+                return settings;
             }
         }
 
@@ -75,7 +72,7 @@ namespace AeroScenery
         {
             get
             {
-                return this.version;
+                return version;
             }
         }
 
@@ -95,14 +92,14 @@ namespace AeroScenery
         public void Initialize()
         {
             // Create settings if required and read them
-            this.settings = settingsService.GetSettings();
-            settingsService.LogSettings(this.settings);
-            settingsService.CheckConfiguredDirectories(this.settings);
+            settings = settingsService.GetSettings();
+            settingsService.LogSettings(settings);
+            settingsService.CheckConfiguredDirectories(settings);
 
-            this.dataRepository.Settings = settings;
-            this.dataRepository.UpgradeDatabase();
+            dataRepository.Settings = settings;
+            dataRepository.UpgradeDatabase();
 
-            var gridSquareNameFixer = new GridSquareNameFixer(settings, this.dataRepository, this.settingsService);
+            var gridSquareNameFixer = new GridSquareNameFixer(settings, dataRepository, settingsService);
             gridSquareNameFixer.FixGridSquareNames();
 
             bingOrthophotoSource = new BingOrthophotoSource(settings.OrthophotoSourceSettings.BN_OrthophotoSourceUrlTemplate);
@@ -110,10 +107,10 @@ namespace AeroScenery
             usgsOrthophotoSource = new USGSOrthophotoSource();
 
 
-            this.mainForm = new MainForm();
-            this.mainForm.StartStopClicked += async (sender, eventArgs) =>
+            mainForm = new MainForm();
+            mainForm.StartStopClicked += async (sender, eventArgs) =>
             {
-                if (this.mainForm.ActionsRunning)
+                if (mainForm.ActionsRunning)
                 {
                     await StartSceneryGenerationProcessAsync(sender, eventArgs);
                 }
@@ -123,13 +120,13 @@ namespace AeroScenery
                 }
             };
 
-            this.mainForm.ResetGridSquare += (sender, name) =>
+            mainForm.ResetGridSquare += (sender, name) =>
             {
-                this.ResetGridSquare(name);
+                ResetGridSquare(name);
             };
 
-            this.mainForm.Initialize();
-            Application.Run(this.mainForm);
+            mainForm.Initialize();
+            Application.Run(mainForm);
 
         }
 
@@ -138,7 +135,7 @@ namespace AeroScenery
         {
             var tileDownloadDirectory = afsGridSquareDirectory;
 
-            switch (this.settings.OrthophotoSource)
+            switch (settings.OrthophotoSource)
             {
                 case OrthophotoSource.Bing:
                     tileDownloadDirectory += @"\b\";
@@ -155,7 +152,7 @@ namespace AeroScenery
         {
             string prefix = "";
 
-            switch (this.settings.OrthophotoSource)
+            switch (settings.OrthophotoSource)
             {
                 case OrthophotoSource.Bing:
                     prefix = "b";
@@ -171,12 +168,12 @@ namespace AeroScenery
         public void StopSceneryGenerationProcess(object sender, EventArgs e)
         {
             downloadManager.StopDownloads();
-            this.ttcCancellation?.Cancel();
+            ttcCancellation?.Cancel();
 
-            if (this.imageTiles != null)
+            if (imageTiles != null)
             {
-                this.imageTiles.Clear();
-                this.imageTiles = null;
+                imageTiles.Clear();
+                imageTiles = null;
                 System.GC.Collect();
             }
 
@@ -184,12 +181,12 @@ namespace AeroScenery
 
         private void ActionsComplete()
         {
-            this.mainForm.ActionsComplete();
+            mainForm.ActionsComplete();
 
-            if (this.imageTiles != null)
+            if (imageTiles != null)
             {
-                this.imageTiles.Clear();
-                this.imageTiles = null;
+                imageTiles.Clear();
+                imageTiles = null;
                 System.GC.Collect();
             }
 
@@ -204,22 +201,22 @@ namespace AeroScenery
                 var installResults = new List<InstallResult>();
                 List<ElevationSource> elevationSources = null;
                 ElevationSource elevationSource = null;
-                foreach (AFS2GridSquare afs2GridSquare in this.mainForm.SelectedAFS2GridSquares.Values.Select(x => x.AFS2GridSquare))
+                foreach (AFS2GridSquare afs2GridSquare in mainForm.SelectedAFS2GridSquares.Values.Select(x => x.AFS2GridSquare))
                 {
-                    var currentGrideSquareMessage = String.Format("Working on AFS Grid Square {0} of {1}", i + 1, this.mainForm.SelectedAFS2GridSquares.Count());
-                    this.mainForm.UpdateParentTaskLabel(currentGrideSquareMessage);
+                    var currentGrideSquareMessage = String.Format("Working on AFS Grid Square {0} of {1}", i + 1, mainForm.SelectedAFS2GridSquares.Count());
+                    mainForm.UpdateParentTaskLabel(currentGrideSquareMessage);
                     log.Info(currentGrideSquareMessage);
 
                     // Do we have a directory for this afs grid square in our working directory?
-                    var afsGridSquareDirectory = this.settings.WorkingDirectory + afs2GridSquare.Name;
+                    var afsGridSquareDirectory = settings.WorkingDirectory + afs2GridSquare.Name;
 
-                    if (!Directory.Exists(this.settings.WorkingDirectory + afs2GridSquare.Name))
+                    if (!Directory.Exists(settings.WorkingDirectory + afs2GridSquare.Name))
                     {
-                        Directory.CreateDirectory(this.settings.WorkingDirectory + afs2GridSquare.Name);
+                        Directory.CreateDirectory(settings.WorkingDirectory + afs2GridSquare.Name);
                     }
 
-                    var tileDownloadDirectory = GetTileDownloadDirectory(afsGridSquareDirectory) + this.settings.ZoomLevel + @"\";
-                    var ttcDirectory = GetTileDownloadDirectory(afsGridSquareDirectory) + this.settings.ZoomLevel + @"-ttc\";
+                    var tileDownloadDirectory = GetTileDownloadDirectory(afsGridSquareDirectory) + settings.ZoomLevel + @"\";
+                    var ttcDirectory = GetTileDownloadDirectory(afsGridSquareDirectory) + settings.ZoomLevel + @"-ttc\";
 
                     // Do we have a directory for the afs grid square and this orthophoto source
                     if (!Directory.Exists(tileDownloadDirectory))
@@ -228,9 +225,9 @@ namespace AeroScenery
                     }
 
                     // Download Imamge Tiles
-                    if (this.Settings.DownloadImageTiles.Value && this.mainForm.ActionsRunning)
+                    if (Settings.DownloadImageTiles.Value && mainForm.ActionsRunning)
                     {
-                        this.mainForm.UpdateChildTaskLabel("Calculating Image Tiles To Download");
+                        mainForm.UpdateChildTaskLabel("Calculating Image Tiles To Download");
                         log.Info("Calculating Image Tiles To Download");
 
 
@@ -253,7 +250,7 @@ namespace AeroScenery
 
                         await imageTilesTask;
 
-                        this.mainForm.UpdateChildTaskLabel("Downloading Image Tiles");
+                        mainForm.UpdateChildTaskLabel("Downloading Image Tiles");
                         log.Info("Downloading Image Tiles");
 
                         // Capture the progress of each thread
@@ -264,14 +261,14 @@ namespace AeroScenery
                         await downloadManager.DownloadImageTiles(settings.OrthophotoSource.Value, imageTiles, downloadThreadProgress, tileDownloadDirectory);
 
                         // Only finalise if we weren't cancelled
-                        if (this.mainForm.ActionsRunning)
+                        if (mainForm.ActionsRunning)
                         {
-                            var existingGridSquare = this.dataRepository.FindGridSquare(afs2GridSquare.Name);
+                            var existingGridSquare = dataRepository.FindGridSquare(afs2GridSquare.Name);
 
                             if (existingGridSquare == null)
                             {
-                                this.dataRepository.CreateGridSquare(this.gridSquareMapper.ToModel(afs2GridSquare));
-                                this.mainForm.AddDownloadedGridSquare(afs2GridSquare);
+                                dataRepository.CreateGridSquare(gridSquareMapper.ToModel(afs2GridSquare));
+                                mainForm.AddDownloadedGridSquare(afs2GridSquare);
                             }
                         }
 
@@ -280,15 +277,15 @@ namespace AeroScenery
 
                     // Write TTC files from the downloaded image tiles (with the sea transparent, if set)
                     List<string> emptyTtcTiles = null;
-                    if (this.Settings.WriteTtcFiles.Value && this.mainForm.ActionsRunning)
+                    if (Settings.WriteTtcFiles.Value && mainForm.ActionsRunning)
                     {
                         Func<AfsTile, byte[]> seaPixels = null;
-                        if (this.Settings.TtcSeaTransparent.Value)
+                        if (Settings.TtcSeaTransparent.Value)
                         {
                             seaPixels = await PrepareSeaMaskAsync(afs2GridSquare);
                         }
 
-                        this.mainForm.UpdateChildTaskLabel("Writing TTC Files");
+                        mainForm.UpdateChildTaskLabel("Writing TTC Files");
                         log.Info("Writing TTC Files");
 
                         emptyTtcTiles = await WriteTtcFilesAsync(afs2GridSquare, tileDownloadDirectory, ttcDirectory, seaPixels);
@@ -296,7 +293,7 @@ namespace AeroScenery
 
                     // Write TTH (elevation) files from the selected elevation source
                     string tthDirectory = null;
-                    if ((this.Settings.WriteTthFiles.Value || this.Settings.InstallScenery.Value) && this.mainForm.ActionsRunning)
+                    if ((Settings.WriteTthFiles.Value || Settings.InstallScenery.Value) && mainForm.ActionsRunning)
                     {
                         if (elevationSources == null)
                         {
@@ -310,18 +307,18 @@ namespace AeroScenery
                         }
                     }
 
-                    if (this.Settings.WriteTthFiles.Value && this.mainForm.ActionsRunning && elevationSource != null)
+                    if (Settings.WriteTthFiles.Value && mainForm.ActionsRunning && elevationSource != null)
                     {
-                        this.mainForm.UpdateChildTaskLabel("Writing TTH Files");
+                        mainForm.UpdateChildTaskLabel("Writing TTH Files");
                         log.Info(String.Format("Writing TTH Files from {0}", elevationSource.Name));
 
                         await WriteTthFilesAsync(afs2GridSquare, elevationSources, elevationSource, tthDirectory);
                     }
 
                     // Install the square's TTC and TTH files (from Write TTC/TTH Files) into the Aerofly user folder
-                    if (this.Settings.InstallScenery.Value && this.mainForm.ActionsRunning)
+                    if (Settings.InstallScenery.Value && mainForm.ActionsRunning)
                     {
-                        this.mainForm.UpdateChildTaskLabel("Installing Scenery");
+                        mainForm.UpdateChildTaskLabel("Installing Scenery");
                         var installResult = await InstallTilesAsync(afs2GridSquare, ttcDirectory, tthDirectory, emptyTtcTiles);
                         if (installResult == null)
                         {
@@ -338,15 +335,15 @@ namespace AeroScenery
                 // Installed tiles that also exist elsewhere under scenery\images: the sim loads both
                 SceneryInstaller.ShowOtherCopiesMessage(installResults);
 
-                this.ActionsComplete();
+                ActionsComplete();
 
             }
             finally
             {
-                if (this.imageTiles != null)
+                if (imageTiles != null)
                 {
-                    this.imageTiles.Clear();
-                    this.imageTiles = null;
+                    imageTiles.Clear();
+                    imageTiles = null;
                     System.GC.Collect();
                 }
             }
@@ -364,23 +361,23 @@ namespace AeroScenery
             var square = AfsTile.Parse(afs2GridSquare.Name);
             var progress = new Progress<string>(message =>
             {
-                if (this.mainForm.ActionsRunning)
+                if (mainForm.ActionsRunning)
                 {
-                    this.mainForm.UpdateChildTaskLabel(message);
+                    mainForm.UpdateChildTaskLabel(message);
                 }
             });
 
             try
             {
-                var shapefile = await Coastline.EnsureDownloadedAsync(Path.Combine(this.settings.WorkingDirectory, "coastline"),
-                    this.settings.UserAgent, progress, CancellationToken.None);
-                this.mainForm.UpdateChildTaskLabel("Reading the OSM coastline");
-                double band = this.settings.TtcSeaKeepMetres.Value + this.settings.TtcSeaFadeMetres.Value;
+                var shapefile = await Coastline.EnsureDownloadedAsync(Path.Combine(settings.WorkingDirectory, "coastline"),
+                    settings.UserAgent, progress, CancellationToken.None);
+                mainForm.UpdateChildTaskLabel("Reading the OSM coastline");
+                double band = settings.TtcSeaKeepMetres.Value + settings.TtcSeaFadeMetres.Value;
                 double margin = 0.01 + band / 50000; // degrees: the band sees coast this far outside the square
                 var coastline = await Task.Run(() => Coastline.Load(shapefile,
                     square.WestLongitude - margin, square.SouthLatitude - margin, square.EastLongitude + margin, square.NorthLatitude + margin));
-                coastline.KeepMetres = this.settings.TtcSeaKeepMetres.Value;
-                coastline.FadeMetres = this.settings.TtcSeaFadeMetres.Value;
+                coastline.KeepMetres = settings.TtcSeaKeepMetres.Value;
+                coastline.FadeMetres = settings.TtcSeaFadeMetres.Value;
                 return coastline.SeaFade;
             }
             catch (Exception ex) when (ex is System.Net.Http.HttpRequestException || ex is IOException || ex is InvalidDataException)
@@ -420,7 +417,7 @@ namespace AeroScenery
             {
                 problem = "Writing TTC files works with Bing and Google imagery only";
             }
-            else if (this.settings.AFSLevelsToGenerate.Count == 0)
+            else if (settings.AFSLevelsToGenerate.Count == 0)
             {
                 problem = "Please choose one or more AFS levels to generate before writing TTC files";
             }
@@ -432,24 +429,24 @@ namespace AeroScenery
                 return null;
             }
 
-            var brighten = this.settings.TtcGeoConvertBrightness.Value;
-            var source = new SourceTiles(tileDownloadDirectory, prefix, this.settings.ZoomLevel.Value,
+            var brighten = settings.TtcGeoConvertBrightness.Value;
+            var source = new SourceTiles(tileDownloadDirectory, prefix, settings.ZoomLevel.Value,
                 brighten ? ToneCurves.GeoConvert : null);
             var square = AfsTile.Parse(afs2GridSquare.Name);
 
-            var seaColour = ParseColour(this.settings.TtcSeaColour);
+            var seaColour = ParseColour(settings.TtcSeaColour);
             var renderer = new TtcRenderer(source, ttcDirectory, seaPixels, seaColour);
-            var levels = this.settings.AFSLevelsToGenerate.ToList();
+            var levels = settings.AFSLevelsToGenerate.ToList();
             var progress = new Progress<TtcRendererProgress>(p =>
             {
-                if (this.mainForm.ActionsRunning)
+                if (mainForm.ActionsRunning)
                 {
-                    this.mainForm.CurrentActionProgressPercentage = (int)(100L * p.BaseTilesDone / p.BaseTilesTotal);
+                    mainForm.CurrentActionProgressPercentage = (int)(100L * p.BaseTilesDone / p.BaseTilesTotal);
                 }
             });
 
             var cancellation = new CancellationTokenSource();
-            this.ttcCancellation = cancellation;
+            ttcCancellation = cancellation;
             try
             {
                 var stopwatch = Stopwatch.StartNew();
@@ -458,7 +455,7 @@ namespace AeroScenery
                     result.Written.Count, square, ttcDirectory, stopwatch.Elapsed.TotalSeconds, result.BaseLevel,
                     brighten ? ", brightened like GeoConvert" : "", seaPixels == null ? "" : String.Format(
                         ", OSM coastline: imagery kept {0} m offshore, faded into {1},{2},{3} over {4} m, open sea transparent",
-                        this.settings.TtcSeaKeepMetres.Value, seaColour[0], seaColour[1], seaColour[2], this.settings.TtcSeaFadeMetres.Value)));
+                        settings.TtcSeaKeepMetres.Value, seaColour[0], seaColour[1], seaColour[2], settings.TtcSeaFadeMetres.Value)));
 
                 if (result.NoImagery.Count > 0)
                 {
@@ -495,9 +492,9 @@ namespace AeroScenery
             }
             finally
             {
-                if (this.ttcCancellation == cancellation)
+                if (ttcCancellation == cancellation)
                 {
-                    this.ttcCancellation = null;
+                    ttcCancellation = null;
                 }
             }
         }
@@ -510,7 +507,7 @@ namespace AeroScenery
         /// </summary>
         private async Task<InstallResult> InstallTilesAsync(AFS2GridSquare afs2GridSquare, string ttcDirectory, string tthDirectory, List<string> emptyTtcTiles)
         {
-            var imagesDirectory = DirectoryHelper.FindAFSSceneryInstallDirectory(this.settings);
+            var imagesDirectory = DirectoryHelper.FindAFSSceneryInstallDirectory(settings);
             if (imagesDirectory == null)
             {
                 SceneryInstaller.ShowNoInstallDirectoryMessage();
@@ -578,7 +575,7 @@ namespace AeroScenery
         // The source chosen in Settings, or the first in the file.
         private ElevationSource SelectedElevationSource(List<ElevationSource> sources)
         {
-            return sources.FirstOrDefault(s => s.Name == this.settings.ElevationSource) ?? sources.FirstOrDefault();
+            return sources.FirstOrDefault(s => s.Name == settings.ElevationSource) ?? sources.FirstOrDefault();
         }
 
         private static string SafeFolderName(string name)
@@ -593,24 +590,24 @@ namespace AeroScenery
         private async Task WriteTthFilesAsync(AFS2GridSquare afs2GridSquare, List<ElevationSource> sources, ElevationSource source, string tthDirectory)
         {
             var square = AfsTile.Parse(afs2GridSquare.Name);
-            var levels = this.settings.TthLevelsToGenerate.ToList();
-            var dem = new DemSet(sources, source, Path.Combine(this.settings.WorkingDirectory, "elevation-data"), this.settings.UserAgent);
+            var levels = settings.TthLevelsToGenerate.ToList();
+            var dem = new DemSet(sources, source, Path.Combine(settings.WorkingDirectory, "elevation-data"), settings.UserAgent);
             var renderer = new TthRenderer(dem, tthDirectory);
             var progress = new Progress<TthRendererProgress>(p =>
             {
-                if (this.mainForm.ActionsRunning)
+                if (mainForm.ActionsRunning)
                 {
                     if (p.Message != null)
                     {
-                        this.mainForm.UpdateChildTaskLabel(p.Message);
+                        mainForm.UpdateChildTaskLabel(p.Message);
                     }
 
-                    this.mainForm.CurrentActionProgressPercentage = p.TilesTotal == 0 ? 0 : 100 * p.TilesDone / p.TilesTotal;
+                    mainForm.CurrentActionProgressPercentage = p.TilesTotal == 0 ? 0 : 100 * p.TilesDone / p.TilesTotal;
                 }
             });
 
             var cancellation = new CancellationTokenSource();
-            this.ttcCancellation = cancellation;
+            ttcCancellation = cancellation;
             try
             {
                 var stopwatch = Stopwatch.StartNew();
@@ -643,40 +640,40 @@ namespace AeroScenery
             }
             finally
             {
-                if (this.ttcCancellation == cancellation)
+                if (ttcCancellation == cancellation)
                 {
-                    this.ttcCancellation = null;
+                    ttcCancellation = null;
                 }
             }
         }
 
         private void ResetGridSquare(string gridSquareName)
         {
-            var existingGridSquare = this.dataRepository.FindGridSquare(gridSquareName);
+            var existingGridSquare = dataRepository.FindGridSquare(gridSquareName);
 
             if (existingGridSquare != null)
             {
-                this.dataRepository.DeleteGridSquare(gridSquareName);
+                dataRepository.DeleteGridSquare(gridSquareName);
             }
         }
 
 
         private void DownloadThreadProgress_ProgressChanged(object sender, DownloadThreadProgress progress)
         {
-            if (this.mainForm.ActionsRunning)
+            if (mainForm.ActionsRunning)
             {
-                var progressControl = this.mainForm.GetDownloadThreadProgressControl(progress.DownloadThreadNumber);
+                var progressControl = mainForm.GetDownloadThreadProgressControl(progress.DownloadThreadNumber);
                 var percentageProgress = (int)Math.Floor(((double)progress.FilesDownloaded / (double)progress.TotalFiles) * 100);
 
                 progressControl.SetProgressPercentage(percentageProgress);
 
                 progressControl.SetImageTileCount(progress.FilesDownloaded, progress.TotalFiles);
 
-                var downloadActionProgressPercentage = this.mainForm.CurrentActionProgressPercentage;
+                var downloadActionProgressPercentage = mainForm.CurrentActionProgressPercentage;
 
                 if (percentageProgress > downloadActionProgressPercentage)
                 {
-                    this.mainForm.CurrentActionProgressPercentage = percentageProgress;
+                    mainForm.CurrentActionProgressPercentage = percentageProgress;
                 }
             }
 
@@ -690,7 +687,7 @@ namespace AeroScenery
 
         public void SaveSettings()
         {
-            this.settingsService.SaveSettings(this.settings);
+            settingsService.SaveSettings(settings);
         }
 
         public string ApplicationPath

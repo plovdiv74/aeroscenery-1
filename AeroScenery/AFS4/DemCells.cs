@@ -42,18 +42,18 @@ namespace AeroScenery.AFS4
         /// <summary>The fractional sample position of a point (may be outside the raster).</summary>
         public void Position(double lon, double lat, out double i, out double j)
         {
-            i = (lon - this.Lon0) / this.DLon;
-            j = (this.Lat0 - lat) / this.DLat;
+            i = (lon - Lon0) / DLon;
+            j = (Lat0 - lat) / DLat;
         }
 
         public bool Contains(long i, long j)
         {
-            return i >= 0 && j >= 0 && i < this.Width && j < this.Height;
+            return i >= 0 && j >= 0 && i < Width && j < Height;
         }
 
         public float At(long i, long j)
         {
-            return this.Heights[j * this.Width + i];
+            return Heights[j * Width + i];
         }
 
         /// <summary>
@@ -246,15 +246,15 @@ namespace AeroScenery.AFS4
         {
             this.cacheDirectory = cacheDirectory;
             this.userAgent = userAgent;
-            for (var s = source; s != null && !this.chain.Contains(s); s = sources.FirstOrDefault(x => x.Name == s.Fallback))
+            for (var s = source; s != null && !chain.Contains(s); s = sources.FirstOrDefault(x => x.Name == s.Fallback))
             {
-                this.chain.Add(s);
+                chain.Add(s);
             }
         }
 
-        public ElevationSource Source { get { return this.chain[0]; } }
+        public ElevationSource Source { get { return chain[0]; } }
 
-        public IEnumerable<ElevationSource> Chain { get { return this.chain; } }
+        public IEnumerable<ElevationSource> Chain { get { return chain; } }
 
         /// <summary>
         /// The cells (south-west corners) covering a lon/lat box, with one cell of margin where the box comes within
@@ -280,7 +280,7 @@ namespace AeroScenery.AFS4
             foreach (var corner in cellCorners)
             {
                 cancellation.ThrowIfCancellationRequested();
-                var source = this.chain[0];
+                var source = chain[0];
                 if (source.IsDownload)
                 {
                     await DownloadAsync(source, corner.Item1, corner.Item2, progress, cancellation);
@@ -304,7 +304,7 @@ namespace AeroScenery.AFS4
         {
             var url = new Uri(source.CellLocation(lat, lon));
             var safeName = String.Concat(source.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
-            return Path.Combine(this.cacheDirectory, safeName, Path.GetFileName(url.LocalPath));
+            return Path.Combine(cacheDirectory, safeName, Path.GetFileName(url.LocalPath));
         }
 
         private async Task DownloadAsync(ElevationSource source, int lat, int lon, IProgress<string> progress, CancellationToken cancellation)
@@ -323,9 +323,9 @@ namespace AeroScenery.AFS4
 
             using (var request = new HttpRequestMessage(HttpMethod.Get, source.CellLocation(lat, lon)))
             {
-                if (!String.IsNullOrEmpty(this.userAgent))
+                if (!String.IsNullOrEmpty(userAgent))
                 {
-                    request.Headers.TryAddWithoutValidation("User-Agent", this.userAgent);
+                    request.Headers.TryAddWithoutValidation("User-Agent", userAgent);
                 }
 
                 using (var response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellation))
@@ -353,7 +353,7 @@ namespace AeroScenery.AFS4
         private DemCell GetCell(ElevationSource source, int lat, int lon)
         {
             var key = source.Name + "|" + lat + "|" + lon;
-            return this.cells.GetOrAdd(key, _ => new Lazy<DemCell>(() => LoadCell(source, lat, lon))).Value;
+            return cells.GetOrAdd(key, _ => new Lazy<DemCell>(() => LoadCell(source, lat, lon))).Value;
         }
 
         private DemCell LoadCell(ElevationSource source, int lat, int lon)
@@ -386,7 +386,7 @@ namespace AeroScenery.AFS4
         /// </summary>
         public double? Height(double lon, double lat)
         {
-            foreach (var source in this.chain)
+            foreach (var source in chain)
             {
                 double h = SourceHeight(source, lon, lat);
                 if (!Double.IsNaN(h))

@@ -2,7 +2,6 @@
 using AeroScenery.AFS4;
 using AeroScenery.Common;
 using AeroScenery.Controls;
-using AeroScenery.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;

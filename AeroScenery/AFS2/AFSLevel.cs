@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AeroScenery.AFS2
+﻿namespace AeroScenery.AFS2
 {
     public class AFSLevel
     {
@@ -15,14 +9,14 @@ namespace AeroScenery.AFS2
 
         public AFSLevel()
         {
-            this.IsChecked = false;        
+            IsChecked = false;        
         }
 
         public AFSLevel(string name, int level)
         {
-            this.Name = name;
-            this.Level = level;
-            this.IsChecked = false;
+            Name = name;
+            Level = level;
+            IsChecked = false;
         }
     }
 }

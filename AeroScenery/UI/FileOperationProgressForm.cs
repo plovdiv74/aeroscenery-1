@@ -1,10 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -16,11 +10,11 @@ namespace AeroScenery.UI
         {
             get
             {
-                return this.messageLabel.Text;
+                return messageLabel.Text;
             }
             set
             {
-                this.messageLabel.Text = value;
+                messageLabel.Text = value;
             }
         }
 
@@ -28,11 +22,11 @@ namespace AeroScenery.UI
         {
             get
             {
-                return this.Text;
+                return Text;
             }
             set
             {
-                this.Text = value;
+                Text = value;
             }
         }
 
@@ -47,13 +41,13 @@ namespace AeroScenery.UI
 
         public async Task DoTaskAsync()
         {
-            this.processing = true;
-            this.Show();
+            processing = true;
+            Show();
 
-            await this.FileOperationTask;
+            await FileOperationTask;
 
-            this.processing = false;
-            this.Close();
+            processing = false;
+            Close();
         }
 
         private void FileOperationProgressForm_Load(object sender, EventArgs e)
@@ -64,7 +58,7 @@ namespace AeroScenery.UI
         private void FileOperationProgressForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             // If the file operation is processing, prevent close
-            if (this.processing)
+            if (processing)
             {
                 e.Cancel = true;
             }

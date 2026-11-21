@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace AeroScenery.UI
@@ -24,52 +17,52 @@ namespace AeroScenery.UI
 
         private void mapImageTilesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            this.DeleteMapImageTiles = this.mapImageTilesCheckBox.Checked;
+            DeleteMapImageTiles = mapImageTilesCheckBox.Checked;
 
-            if (!this.mapImageTilesCheckBox.Checked)
+            if (!mapImageTilesCheckBox.Checked)
             {
-                this.allFilesCheckBox.Checked = false;
+                allFilesCheckBox.Checked = false;
             }
         }
 
         private void stitchedImagesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            this.DeleteStitchedImages = this.stitchedImagesCheckBox.Checked;
+            DeleteStitchedImages = stitchedImagesCheckBox.Checked;
 
-            if (!this.stitchedImagesCheckBox.Checked)
+            if (!stitchedImagesCheckBox.Checked)
             {
-                this.allFilesCheckBox.Checked = false;
+                allFilesCheckBox.Checked = false;
             }
         }
 
         private void rawImagesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            this.DeleteGeoconvertRawImages = this.rawImagesCheckBox.Checked;
+            DeleteGeoconvertRawImages = rawImagesCheckBox.Checked;
 
-            if (!this.rawImagesCheckBox.Checked)
+            if (!rawImagesCheckBox.Checked)
             {
-                this.allFilesCheckBox.Checked = false;
+                allFilesCheckBox.Checked = false;
             }
         }
 
         private void ttcFilesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            this.DeleteTTCFiles = this.ttcFilesCheckBox.Checked;
+            DeleteTTCFiles = ttcFilesCheckBox.Checked;
 
-            if (!this.ttcFilesCheckBox.Checked)
+            if (!ttcFilesCheckBox.Checked)
             {
-                this.allFilesCheckBox.Checked = false;
+                allFilesCheckBox.Checked = false;
             }
         }
 
         private void allFilesCheckBox_CheckedChanged(object sender, EventArgs e)
         {
-            if (this.allFilesCheckBox.Checked)
+            if (allFilesCheckBox.Checked)
             {
-                this.mapImageTilesCheckBox.Checked = true;
-                this.stitchedImagesCheckBox.Checked = true;
-                this.rawImagesCheckBox.Checked = true;
-                this.ttcFilesCheckBox.Checked = true;
+                mapImageTilesCheckBox.Checked = true;
+                stitchedImagesCheckBox.Checked = true;
+                rawImagesCheckBox.Checked = true;
+                ttcFilesCheckBox.Checked = true;
             }
         }
 

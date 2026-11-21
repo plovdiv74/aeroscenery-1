@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AeroScenery.Common
+﻿namespace AeroScenery.Common
 {
     public class GeoCoordinate
     {
@@ -19,15 +13,15 @@ namespace AeroScenery.Common
 
         public GeoCoordinate(double latitude, double longitude)
         {
-            this.Latitude = latitude;
-            this.Longitude = longitude;
+            Latitude = latitude;
+            Longitude = longitude;
         }
 
         public GeoCoordinate(double latitude, double longitude, double altitude)
         {
-            this.Latitude = latitude;
-            this.Longitude = longitude;
-            this.Altitude = altitude;
+            Latitude = latitude;
+            Longitude = longitude;
+            Altitude = altitude;
         }
     }
 }

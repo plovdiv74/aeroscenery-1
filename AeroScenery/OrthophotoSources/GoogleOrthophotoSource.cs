@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using AeroScenery.AFS2;
 using AeroScenery.Common;
 
@@ -69,7 +66,7 @@ namespace AeroScenery.OrthophotoSources
                     tile.LocalTileY = currentRow;
                     tile.Source = "g";
                     tile.ZoomLevel = zoomLevel;
-                    tile.URL = String.Format(this.urlTemplate, currentTileX, currentTileY, zoomLevel);
+                    tile.URL = String.Format(urlTemplate, currentTileX, currentTileY, zoomLevel);
 
                     imageTiles.Add(tile);
 

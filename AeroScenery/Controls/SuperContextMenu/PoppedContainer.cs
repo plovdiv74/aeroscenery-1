@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
-using System.Data;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 
 
 namespace AeroScenery.Controls
@@ -22,15 +16,15 @@ namespace AeroScenery.Controls
             if ((keyData & Keys.Alt) == Keys.Alt)
                 if ((keyData & Keys.F4) == Keys.F4)
                 {
-                    this.Parent.Hide();
+                    Parent.Hide();
                     return true;
                 }
             
             if ((keyData & Keys.Enter) == Keys.Enter)
             {
-                if (this.ActiveControl is Button)
+                if (ActiveControl is Button)
                 {
-                    (this.ActiveControl as Button).PerformClick();
+                    (ActiveControl as Button).PerformClick();
                     return true;
                 }
             }

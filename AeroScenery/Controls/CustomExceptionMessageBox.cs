@@ -6,11 +6,7 @@
  *                                                                                              *
  ***********************************************************************************************/
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace AeroScenery.Controls
@@ -53,13 +49,13 @@ namespace AeroScenery.Controls
         {
             InitializeComponent();
 
-            this.messageLbl.Text = message;
-            this.Text = title;
+            messageLbl.Text = message;
+            Text = title;
 
-            this.m_sysIcon = icon;
+            m_sysIcon = icon;
 
-            if (this.m_sysIcon == null)
-                this.messageLbl.Location = new System.Drawing.Point(FORM_X_MARGIN, FORM_Y_MARGIN);
+            if (m_sysIcon == null)
+                messageLbl.Location = new System.Drawing.Point(FORM_X_MARGIN, FORM_Y_MARGIN);
         }
 
         /// <summary>
@@ -115,7 +111,7 @@ namespace AeroScenery.Controls
             DialogResult[] drs = new DialogResult[names.Length];
             for (int i = 0; i < names.Length; i++)
                 drs[i] = DialogResult.None;
-            this.SetButtons(names, drs);
+            SetButtons(names, drs);
         }
 
         /// <summary>
@@ -125,7 +121,7 @@ namespace AeroScenery.Controls
         /// <param name="results">Array of DialogResult values. Must be same length as names.</param>
         public void SetButtons(string[] names, DialogResult[] results)
         {
-            this.SetButtons(names, results, 1);
+            SetButtons(names, results, 1);
         }
 
         /// <summary>
@@ -163,7 +159,7 @@ namespace AeroScenery.Controls
 
         public void SetExceptionText(string exceptionText)
         {
-            this.exceptionTextBox.Text = exceptionText;
+            exceptionTextBox.Text = exceptionText;
         }
 
         /// <summary>
@@ -195,13 +191,13 @@ namespace AeroScenery.Controls
         private void DialogBox_Load(object sender, EventArgs e)
         {
             if (!btn1.Visible)
-                this.SetButtons(new string[] { "OK" }, new DialogResult[] { DialogResult.OK });
+                SetButtons(new string[] { "OK" }, new DialogResult[] { DialogResult.OK });
 
             m_minButtonRowWidth += 2 * FORM_X_MARGIN; //add margin to the ends
 
-            this.setDialogSize();
+            setDialogSize();
 
-            this.setButtonRowLocations();
+            setButtonRowLocations();
 
         }
 
@@ -216,22 +212,22 @@ namespace AeroScenery.Controls
         /// </summary>
         void setDialogSize()
         {
-            int requiredWidth = this.messageLbl.Location.X + this.messageLbl.Size.Width + FORM_X_MARGIN;
+            int requiredWidth = messageLbl.Location.X + messageLbl.Size.Width + FORM_X_MARGIN;
             requiredWidth = requiredWidth > m_minButtonRowWidth ? requiredWidth : m_minButtonRowWidth;
 
-            int requiredHeight = this.messageLbl.Location.Y + 
-                this.messageLbl.Size.Height - this.btn2.Location.Y +
-                this.exceptionTextBox.Height + 
-                this.ClientSize.Height 
+            int requiredHeight = messageLbl.Location.Y + 
+                messageLbl.Size.Height - btn2.Location.Y +
+                exceptionTextBox.Height + 
+                ClientSize.Height 
                 + TEXT_Y_MARGIN;
 
-            int minSetWidth = this.ClientSize.Width > this.m_minWidth ? this.ClientSize.Width : this.m_minWidth;
-            int minSetHeight = this.ClientSize.Height > this.m_minHeight ? this.ClientSize.Height : this.m_minHeight;
+            int minSetWidth = ClientSize.Width > m_minWidth ? ClientSize.Width : m_minWidth;
+            int minSetHeight = ClientSize.Height > m_minHeight ? ClientSize.Height : m_minHeight;
 
             Size s = new Size();
             s.Width = requiredWidth > minSetWidth ? requiredWidth : minSetWidth;
             s.Height = requiredHeight > minSetHeight ? requiredHeight : minSetHeight;
-            this.ClientSize = s;
+            ClientSize = s;
         }
 
         /// <summary>
@@ -239,7 +235,7 @@ namespace AeroScenery.Controls
         /// </summary>
         void setButtonRowLocations()
         {
-            int formWidth = this.ClientRectangle.Width;
+            int formWidth = ClientRectangle.Width;
 
             int x = formWidth - FORM_X_MARGIN;
             int y = btn1.Location.Y;
@@ -304,14 +300,14 @@ namespace AeroScenery.Controls
         private void btn_Click(object sender, EventArgs e)
         {
             if (sender == btn1)
-                this.m_result = DialogBoxResult.Button1;
+                m_result = DialogBoxResult.Button1;
             else if (sender == btn2)
-                this.m_result = DialogBoxResult.Button2;
+                m_result = DialogBoxResult.Button2;
             else if (sender == btn3)
-                this.m_result = DialogBoxResult.Button3;
+                m_result = DialogBoxResult.Button3;
 
             if (((Button)sender).DialogResult == DialogResult.None)
-                this.Close();
+                Close();
         }
 
         #endregion

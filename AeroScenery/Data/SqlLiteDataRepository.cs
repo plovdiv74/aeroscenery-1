@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using AeroScenery.Common;
 using AeroScenery.Data.Models;
 using System.IO;
 using System.Data.SQLite;
 using Dapper;
-using System.Globalization;
 
 namespace AeroScenery.Data
 {
@@ -102,8 +98,8 @@ namespace AeroScenery.Data
 
         public void UpgradeDatabase()
         {
-            var oldDbPath = this.settings.AeroSceneryDBDirectory + @"\aerofly.db";
-            var dbPath = this.settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
+            var oldDbPath = settings.AeroSceneryDBDirectory + @"\aerofly.db";
+            var dbPath = settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
 
             // The db files used to be called aerofly.db before
             if (File.Exists(oldDbPath))
@@ -116,13 +112,13 @@ namespace AeroScenery.Data
                 CreateDatabase();
             }
 
-            this.UpgradeSchema();
+            UpgradeSchema();
 
         }
 
         public void CreateDatabase()
         {
-            var dbPath = this.settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
+            var dbPath = settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
 
             if (!File.Exists(dbPath))
             {
@@ -195,13 +191,13 @@ namespace AeroScenery.Data
         {
             get
             {
-                return this.settings;
+                return settings;
             }
 
             set
             {
-                this.settings = value;
-                this.dbPath = this.settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
+                settings = value;
+                dbPath = settings.AeroSceneryDBDirectory + @"\aeroscenery.db";
             }
         }
 

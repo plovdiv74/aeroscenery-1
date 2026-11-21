@@ -24,18 +24,18 @@ namespace AeroScenery.Controls
             if (popedControl == null)
                 throw new ArgumentNullException("content");
 
-            this.m_popedContainer = popedControl;
+            m_popedContainer = popedControl;
 
-            this.m_fade = SystemInformation.IsMenuAnimationEnabled && SystemInformation.IsMenuFadeEnabled;
+            m_fade = SystemInformation.IsMenuAnimationEnabled && SystemInformation.IsMenuFadeEnabled;
 
-            this.m_host = new ToolStripControlHost(popedControl);
+            m_host = new ToolStripControlHost(popedControl);
             m_host.AutoSize = false;//make it take the same room as the poped control
        
             Padding = Margin = m_host.Padding = m_host.Margin = Padding.Empty;
             
             popedControl.Location = Point.Empty;
             
-            this.Items.Add(m_host);
+            Items.Add(m_host);
             
             popedControl.Disposed += delegate(object sender, EventArgs e)
             {
@@ -70,7 +70,7 @@ namespace AeroScenery.Controls
 
         public void Show(Form f, Point p)
         {
-            this.Show(f, new Rectangle(p,new Size(0,0)));
+            Show(f, new Rectangle(p,new Size(0,0)));
 
         }
 

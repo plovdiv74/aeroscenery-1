@@ -2,9 +2,6 @@
 using GMap.NET;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AeroScenery.AFS2
 {
@@ -17,7 +14,7 @@ namespace AeroScenery.AFS2
 
         public AFS2GridSquare()
         {
-            this.Coordinates = new List<PointLatLng>();
+            Coordinates = new List<PointLatLng>();
         }
 
         public PointLatLng GetCenter()
@@ -61,7 +58,7 @@ namespace AeroScenery.AFS2
         {
             get
             {
-                return this.Coordinates[0].Lat;
+                return Coordinates[0].Lat;
             }
         }
 
@@ -72,7 +69,7 @@ namespace AeroScenery.AFS2
         {
             get
             {
-                return this.Coordinates[0].Lng;
+                return Coordinates[0].Lng;
             }
         }
 
@@ -83,7 +80,7 @@ namespace AeroScenery.AFS2
         {
             get
             {
-                return this.Coordinates[3].Lat;            
+                return Coordinates[3].Lat;            
             }
         }
 
@@ -94,7 +91,7 @@ namespace AeroScenery.AFS2
         {
             get
             {
-                return this.Coordinates[2].Lng;
+                return Coordinates[2].Lng;
             }
         }
 

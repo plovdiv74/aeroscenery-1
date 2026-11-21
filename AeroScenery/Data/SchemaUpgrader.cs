@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SQLite;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Dapper;
 using AeroScenery.Data.Models;
 using System.Globalization;
@@ -27,16 +23,16 @@ namespace AeroScenery.Data
             switch (currentSchemaVersion)
             {
                 case 1:
-                    this.UpgradeToVersion2();
+                    UpgradeToVersion2();
                     break;
                 case 2:
-                    this.UpgradeToVersion3();
+                    UpgradeToVersion3();
                     break;
                 case 3:
-                    this.UpgradeToVersion4();
+                    UpgradeToVersion4();
                     break;
                 case 4:
-                    this.UpgradeToVersion5();
+                    UpgradeToVersion5();
                     break;
                 case 5:
                     //this.UpgradeToVersion5();
@@ -74,8 +70,8 @@ namespace AeroScenery.Data
             }
 
 
-            this.SaveNewSchemaVersion(2);
-            this.UpgradeToVersion3();
+            SaveNewSchemaVersion(2);
+            UpgradeToVersion3();
         }
 
         private void UpgradeToVersion3()
@@ -102,8 +98,8 @@ namespace AeroScenery.Data
                 con.Execute(@"CREATE UNIQUE INDEX ix_FSCloudPortAirports_ICAO ON FSCloudPortAirports (ICAO ASC);");
             }
 
-            this.SaveNewSchemaVersion(3);
-            this.UpgradeToVersion4();
+            SaveNewSchemaVersion(3);
+            UpgradeToVersion4();
         }
 
         private void UpgradeToVersion4()
@@ -119,8 +115,8 @@ namespace AeroScenery.Data
             }
 
 
-            this.SaveNewSchemaVersion(4);
-            this.UpgradeToVersion5();
+            SaveNewSchemaVersion(4);
+            UpgradeToVersion5();
         }
 
         private void UpgradeToVersion5()
@@ -136,7 +132,7 @@ namespace AeroScenery.Data
             }
 
 
-            this.SaveNewSchemaVersion(5);
+            SaveNewSchemaVersion(5);
             //this.UpgradeToVersion6();
         }
 

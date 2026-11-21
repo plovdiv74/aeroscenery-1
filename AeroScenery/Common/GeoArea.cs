@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace AeroScenery.Common
+﻿namespace AeroScenery.Common
 {
     public class GeoArea
     {
@@ -20,10 +14,10 @@ namespace AeroScenery.Common
 
         public GeoArea(double northLatitude, double southLatitude, double eastLongitude, double westLongitude)
         {
-            this.NorthLatitude = northLatitude;
-            this.SouthLatitude = southLatitude;
-            this.EastLongitude = eastLongitude;
-            this.WestLongitude = westLongitude;
+            NorthLatitude = northLatitude;
+            SouthLatitude = southLatitude;
+            EastLongitude = eastLongitude;
+            WestLongitude = westLongitude;
         }
     }
 }

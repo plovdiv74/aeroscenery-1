@@ -1,15 +1,12 @@
-﻿using AeroScenery.AFS2;
-using AeroScenery.Common;
+﻿using AeroScenery.Common;
 using AeroScenery.OrthoPhotoSources;
 using log4net;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
@@ -52,13 +49,13 @@ namespace AeroScenery.Download
                 int toDownload = imageTiles.Count(t => NeedsDownload(t, existingFiles));
                 log.InfoFormat("{0} of them are already downloaded, {1} to download", imageTiles.Count - toDownload, toDownload);
 
-                int downloadsPerThread = imageTiles.Count / this.downloadThreads;
-                int downloadsPerThreadMod = imageTiles.Count % this.downloadThreads;
+                int downloadsPerThread = imageTiles.Count / downloadThreads;
+                int downloadsPerThreadMod = imageTiles.Count % downloadThreads;
 
                 var tasks = new List<Task>();
 
                 // Spawn the required number of threads
-                for (int i = 0; i < this.downloadThreads; i++)
+                for (int i = 0; i < downloadThreads; i++)
                 {
                     var threadNumber = i;
 
@@ -76,7 +73,7 @@ namespace AeroScenery.Download
                         downloadThreadProgress.TotalFiles = downloadsPerThread;
                         downloadThreadProgress.DownloadThreadNumber = threadNumber;
 
-                        if (threadNumber == this.downloadThreads - 1)
+                        if (threadNumber == downloadThreads - 1)
                         {
                             downloadThreadProgress.TotalFiles += downloadsPerThreadMod;
                         }
@@ -100,7 +97,7 @@ namespace AeroScenery.Download
                             // Work through this threads share of downloads
                             for (int j = 0 + (threadNumber * downloadsPerThread); j < (threadNumber + 1) * downloadsPerThread; j++)
                             {
-                                if (this.cancellationTokenSource.Token.IsCancellationRequested)
+                                if (cancellationTokenSource.Token.IsCancellationRequested)
                                 {
                                     break;
                                 }
@@ -112,13 +109,13 @@ namespace AeroScenery.Download
                                     var waitTimeSpan = new TimeSpan(waitTime * TimeSpan.TicksPerMillisecond);
                                     await Task.Delay(waitTimeSpan);
 
-                                    this.DownloadFile(httpClient, cookieContainer, imageTiles[j], downloadDirectory, orthophotoSource);
+                                    DownloadFile(httpClient, cookieContainer, imageTiles[j], downloadDirectory, orthophotoSource);
                                 }
 
                                 // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
                                 if (imageTiles != null && imageTiles.Count > 0 && !existingFiles.Contains(imageTiles[j].FileName + ".aero"))
                                 {
-                                    this.SaveImageTileAeroFile(xmlSerializer, imageTiles[j], downloadDirectory);
+                                    SaveImageTileAeroFile(xmlSerializer, imageTiles[j], downloadDirectory);
                                 }
 
                                 downloadThreadProgress.FilesDownloaded++;
@@ -128,17 +125,17 @@ namespace AeroScenery.Download
                             }
 
                             // If this is the 'last' thread, also work through the remainder 
-                            if (threadNumber == this.downloadThreads - 1)
+                            if (threadNumber == downloadThreads - 1)
                             {
                                 for (int k = 0; k < downloadsPerThreadMod; k++)
                                 {
-                                    if (this.cancellationTokenSource.Token.IsCancellationRequested)
+                                    if (cancellationTokenSource.Token.IsCancellationRequested)
                                     {
                                         break;
                                     }
 
 
-                                    var index = k + (downloadsPerThread * this.downloadThreads);
+                                    var index = k + (downloadsPerThread * downloadThreads);
 
                                     // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
                                     if (imageTiles != null && imageTiles.Count > 0 && NeedsDownload(imageTiles[index], existingFiles))
@@ -147,13 +144,13 @@ namespace AeroScenery.Download
                                         var waitTimeSpan = new TimeSpan(waitTime * TimeSpan.TicksPerMillisecond);
                                         await Task.Delay(waitTimeSpan);
 
-                                        this.DownloadFile(httpClient, cookieContainer, imageTiles[index], downloadDirectory, orthophotoSource);
+                                        DownloadFile(httpClient, cookieContainer, imageTiles[index], downloadDirectory, orthophotoSource);
                                     }
 
                                     // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
                                     if (imageTiles != null && imageTiles.Count > 0 && !existingFiles.Contains(imageTiles[index].FileName + ".aero"))
                                     {
-                                        this.SaveImageTileAeroFile(xmlSerializer, imageTiles[index], downloadDirectory);
+                                        SaveImageTileAeroFile(xmlSerializer, imageTiles[index], downloadDirectory);
                                     }
 
 
@@ -170,7 +167,7 @@ namespace AeroScenery.Download
 
                         xmlSerializer = null;
 
-                    }, this.cancellationTokenSource.Token));
+                    }, cancellationTokenSource.Token));
                 }
 
                 await Task.WhenAll(tasks);

@@ -38,15 +38,15 @@ namespace AeroScenery.AFS4
                 throw new ArgumentException("a tone curve has 256 entries", nameof(toneCurve));
             }
 
-            this.Directory = directory;
-            this.Prefix = prefix;
-            this.Zoom = zoom;
-            this.ToneCurve = toneCurve;
+            Directory = directory;
+            Prefix = prefix;
+            Zoom = zoom;
+            ToneCurve = toneCurve;
         }
 
         public string PathOf(int tileX, int tileY)
         {
-            var stem = Path.Combine(this.Directory, String.Format("{0}_{1}_{2}_{3}", this.Prefix, this.Zoom, tileX, tileY));
+            var stem = Path.Combine(Directory, String.Format("{0}_{1}_{2}_{3}", Prefix, Zoom, tileX, tileY));
             foreach (var extension in Extensions)
             {
                 if (File.Exists(stem + extension))
@@ -70,14 +70,14 @@ namespace AeroScenery.AFS4
                 int tileX = tileX0 + i % window.Columns, tileY = tileY0 + i / window.Columns;
                 var path = PathOf(tileX, tileY);
                 var pixels = path == null ? null : Decode(path);
-                if (pixels != null && this.ToneCurve != null)
+                if (pixels != null && ToneCurve != null)
                 {
-                    ToneCurves.Apply(this.ToneCurve, pixels);
+                    ToneCurves.Apply(ToneCurve, pixels);
                 }
 
                 window.Pixels[i] = pixels;
-                window.NoImagery[i] = path == null && File.Exists(Path.Combine(this.Directory,
-                    String.Format("{0}_{1}_{2}_{3}{4}", this.Prefix, this.Zoom, tileX, tileY, NoImageryExtension)));
+                window.NoImagery[i] = path == null && File.Exists(Path.Combine(Directory,
+                    String.Format("{0}_{1}_{2}_{3}{4}", Prefix, Zoom, tileX, tileY, NoImageryExtension)));
             });
 
             return window;
@@ -162,12 +162,12 @@ namespace AeroScenery.AFS4
 
             public Window(int tileX0, int tileY0, int columns, int rows)
             {
-                this.TileX0 = tileX0;
-                this.TileY0 = tileY0;
-                this.Columns = columns;
-                this.Rows = rows;
-                this.Pixels = new byte[columns * rows][];
-                this.NoImagery = new bool[columns * rows];
+                TileX0 = tileX0;
+                TileY0 = tileY0;
+                Columns = columns;
+                Rows = rows;
+                Pixels = new byte[columns * rows][];
+                NoImagery = new bool[columns * rows];
             }
 
             /// <summary>
@@ -175,8 +175,8 @@ namespace AeroScenery.AFS4
             /// </summary>
             public bool IsNoImagery(long x, long y)
             {
-                long column = (x >> 8) - this.TileX0, row = (y >> 8) - this.TileY0;
-                return column >= 0 && row >= 0 && column < this.Columns && row < this.Rows && this.NoImagery[row * this.Columns + column];
+                long column = (x >> 8) - TileX0, row = (y >> 8) - TileY0;
+                return column >= 0 && row >= 0 && column < Columns && row < Rows && NoImagery[row * Columns + column];
             }
 
             /// <summary>
@@ -184,22 +184,22 @@ namespace AeroScenery.AFS4
             /// </summary>
             public byte[] TileAt(long x, long y)
             {
-                long column = (x >> 8) - this.TileX0, row = (y >> 8) - this.TileY0;
-                if (column < 0 || row < 0 || column >= this.Columns || row >= this.Rows)
+                long column = (x >> 8) - TileX0, row = (y >> 8) - TileY0;
+                if (column < 0 || row < 0 || column >= Columns || row >= Rows)
                 {
                     return null;
                 }
 
-                return this.Pixels[row * this.Columns + column];
+                return Pixels[row * Columns + column];
             }
 
             public IEnumerable<string> MissingTiles(SourceTiles tiles)
             {
-                for (int i = 0; i < this.Pixels.Length; i++)
+                for (int i = 0; i < Pixels.Length; i++)
                 {
-                    if (this.Pixels[i] == null && !this.NoImagery[i])
+                    if (Pixels[i] == null && !NoImagery[i])
                     {
-                        yield return String.Format("{0}_{1}_{2}_{3}", tiles.Prefix, tiles.Zoom, this.TileX0 + i % this.Columns, this.TileY0 + i / this.Columns);
+                        yield return String.Format("{0}_{1}_{2}_{3}", tiles.Prefix, tiles.Zoom, TileX0 + i % Columns, TileY0 + i / Columns);
                     }
                 }
             }

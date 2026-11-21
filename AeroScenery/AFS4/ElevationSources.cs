@@ -43,14 +43,14 @@ namespace AeroScenery.AFS4
         [JsonIgnore]
         public bool IsDownload
         {
-            get { return this.Location != null && (this.Location.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || this.Location.StartsWith("https://", StringComparison.OrdinalIgnoreCase)); }
+            get { return Location != null && (Location.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || Location.StartsWith("https://", StringComparison.OrdinalIgnoreCase)); }
         }
 
         /// <summary>The URL or path of the cell whose south-west corner is (lat, lon), whole degrees.</summary>
         public string CellLocation(int lat, int lon)
         {
             int latN = lat + 1;
-            return this.Location
+            return Location
                 .Replace("{NSN}", latN >= 0 ? "N" : "S")
                 .Replace("{nsN}", latN >= 0 ? "n" : "s")
                 .Replace("{latN}", Math.Abs(latN).ToString("00", CultureInfo.InvariantCulture))
