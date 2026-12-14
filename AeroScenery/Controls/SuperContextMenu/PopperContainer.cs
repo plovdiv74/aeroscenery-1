@@ -114,7 +114,7 @@ namespace AeroScenery.Controls
                 {
                     System.Threading.Thread.Sleep(frameduration);
                 }
-                Opacity = opacity * (double)i / (double)frames;
+                Opacity = opacity * i / frames;
             }
             Opacity = opacity;
         }

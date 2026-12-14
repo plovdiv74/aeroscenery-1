@@ -663,7 +663,7 @@ namespace AeroScenery
             if (mainForm.ActionsRunning)
             {
                 var progressControl = mainForm.GetDownloadThreadProgressControl(progress.DownloadThreadNumber);
-                var percentageProgress = (int)Math.Floor(((double)progress.FilesDownloaded / (double)progress.TotalFiles) * 100);
+                var percentageProgress = (int)Math.Floor((progress.FilesDownloaded / (double)progress.TotalFiles) * 100);
 
                 progressControl.SetProgressPercentage(percentageProgress);
 
