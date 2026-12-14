@@ -7,14 +7,14 @@ using System.Windows.Forms;
 
 namespace AeroScenery
 {
-    static class Program
+    internal static class Program
     {
 
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        private static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -31,17 +31,17 @@ namespace AeroScenery
             AeroSceneryManager.Instance.Initialize();
         }
 
-        static void Application_ThreadException(object sender, ThreadExceptionEventArgs e)
+        private static void Application_ThreadException(object sender, ThreadExceptionEventArgs e)
         {
             HandleException(e.Exception);
         }
 
-        static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
+        private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             HandleException((Exception)e.ExceptionObject);
         }
 
-        static void HandleException(Exception ex)
+        private static void HandleException(Exception ex)
         {
             if (ex != null)
             {

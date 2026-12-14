@@ -85,11 +85,11 @@ namespace AeroScenery.Controls
         /// <summary>
         /// Min set width.
         /// </summary>
-        int m_minWidth;
+        private int m_minWidth;
         /// <summary>
         /// Min set height.
         /// </summary>
-        int m_minHeight;
+        private int m_minHeight;
 
         /// <summary>
         /// Sets the min size of the dialog box. If the text or button row needs more size then the dialog box will size to fit the text.
@@ -165,7 +165,7 @@ namespace AeroScenery.Controls
         /// <summary>
         /// The min required width of the button and checkbox row. Sum of button widths + checkbox width + margins.
         /// </summary>
-        int m_minButtonRowWidth;
+        private int m_minButtonRowWidth;
 
         /// <summary>
         /// Sets button text and returns the width.
@@ -175,7 +175,7 @@ namespace AeroScenery.Controls
         /// <param name="tab">TabIndex of the button.</param>
         /// <param name="dr">DialogResult of the button.</param>
         /// <returns>Width of the button.</returns>
-        static int setButtonParams(Button btn, string text, int tab, DialogResult dr)
+        private static int setButtonParams(Button btn, string text, int tab, DialogResult dr)
         {
             btn.Text = text;
             btn.Visible = true;
@@ -201,16 +201,16 @@ namespace AeroScenery.Controls
 
         }
 
-        const int FORM_Y_MARGIN = 10;
-        const int FORM_X_MARGIN = 16;
-        const int BUTTON_SPACE = 5;
-        const int CHECKBOX_SPACE = 15;
-        const int TEXT_Y_MARGIN = 30;
+        private const int FORM_Y_MARGIN = 10;
+        private const int FORM_X_MARGIN = 16;
+        private const int BUTTON_SPACE = 5;
+        private const int CHECKBOX_SPACE = 15;
+        private const int TEXT_Y_MARGIN = 30;
 
         /// <summary>
         /// Auto fits the dialog box to fit the text and the buttons.
         /// </summary>
-        void setDialogSize()
+        private void setDialogSize()
         {
             int requiredWidth = messageLbl.Location.X + messageLbl.Size.Width + FORM_X_MARGIN;
             requiredWidth = requiredWidth > m_minButtonRowWidth ? requiredWidth : m_minButtonRowWidth;
@@ -233,7 +233,7 @@ namespace AeroScenery.Controls
         /// <summary>
         /// Sets the buttons and checkboxe location.
         /// </summary>
-        void setButtonRowLocations()
+        private void setButtonRowLocations()
         {
             int formWidth = ClientRectangle.Width;
 
@@ -265,7 +265,7 @@ namespace AeroScenery.Controls
         /// <summary>
         /// The icon to paint.
         /// </summary>
-        Icon m_sysIcon;
+        private Icon m_sysIcon;
 
         /// <summary>
         /// Paint the System Icon in the top left corner.
@@ -285,7 +285,7 @@ namespace AeroScenery.Controls
 
         #region Result API
 
-        DialogBoxResult m_result;
+        private DialogBoxResult m_result;
         /// <summary>
         /// Gets the button that was pressed.
         /// </summary>

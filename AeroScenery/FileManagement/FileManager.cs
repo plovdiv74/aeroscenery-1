@@ -11,7 +11,7 @@ namespace AeroScenery.FileManagement
     {
         [DllImport("kernel32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        static extern bool DeleteFile(string lpFileName);
+        private static extern bool DeleteFile(string lpFileName);
 
         public async Task DeleteGridSquareFilesAsync(string gridSquareDirectory, bool mapTiles, bool stitchedImages, bool rawFiles, bool ttcFiles)
         {
