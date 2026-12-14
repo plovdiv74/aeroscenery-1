@@ -16,7 +16,7 @@ namespace AeroScenery.Data
     {
         private readonly ILog log = LogManager.GetLogger("AeroScenery");
 
-        private RegistryService registryService;
+        private readonly RegistryService registryService;
 
         private string settingsFilePath;
 

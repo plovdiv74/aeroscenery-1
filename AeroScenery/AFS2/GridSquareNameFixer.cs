@@ -13,9 +13,9 @@ namespace AeroScenery.AFS2
 {
     public class GridSquareNameFixer
     {
-        private Settings settings;
-        private IDataRepository dataRepository;
-        private SettingsService settingsService;
+        private readonly Settings settings;
+        private readonly IDataRepository dataRepository;
+        private readonly SettingsService settingsService;
         private int failedCount;
 
         public GridSquareNameFixer(Settings settings, IDataRepository dataRepository, SettingsService settingsService)

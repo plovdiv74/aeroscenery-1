@@ -11,7 +11,7 @@ namespace AeroScenery.Data
     {
         private readonly ILog log = LogManager.GetLogger("AeroScenery");
 
-        private string dbPath;
+        private readonly string dbPath;
 
         public SchemaUpgrader(string dbPath)
         {

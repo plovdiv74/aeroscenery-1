@@ -28,25 +28,25 @@ namespace AeroScenery
         private GoogleOrthophotoSource googleOrthophotoSource;
         private USGSOrthophotoSource usgsOrthophotoSource;
 
-        private DownloadManager downloadManager;
+        private readonly DownloadManager downloadManager;
 
         private static AeroSceneryManager aeroSceneryManager;
 
-        private ImageTileService imageTileService;
+        private readonly ImageTileService imageTileService;
 
         private Settings settings;
 
-        private SettingsService settingsService;
+        private readonly SettingsService settingsService;
 
-        private IDataRepository dataRepository;
+        private readonly IDataRepository dataRepository;
 
-        private GridSquareMapper gridSquareMapper;
+        private readonly GridSquareMapper gridSquareMapper;
 
         private CancellationTokenSource ttcCancellation;
 
         private List<ImageTile> imageTiles;
         private readonly ILog log = LogManager.GetLogger("AeroScenery");
-        private string version;
+        private readonly string version;
 
         public AeroSceneryManager()
         {

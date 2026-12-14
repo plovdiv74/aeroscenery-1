@@ -9,7 +9,7 @@ namespace AeroScenery.OrthophotoSources
     {
         public static string DefaultUrlTemplate = "http://mt1.google.com/vt/lyrs=s&x={0}&y={1}&z={2}";
 
-        private string urlTemplate;
+        private readonly string urlTemplate;
 
         public GoogleOrthophotoSource(string urlTemplate)
         {

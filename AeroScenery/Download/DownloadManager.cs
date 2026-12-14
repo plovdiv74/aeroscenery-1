@@ -16,7 +16,7 @@ namespace AeroScenery.Download
 
     public class DownloadManager
     {
-        private int downloadThreads = 4;
+        private readonly int downloadThreads = 4;
         private readonly ILog log = LogManager.GetLogger("AeroScenery");
 
         private CancellationTokenSource cancellationTokenSource;

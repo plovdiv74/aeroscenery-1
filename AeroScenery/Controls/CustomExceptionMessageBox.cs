@@ -265,7 +265,7 @@ namespace AeroScenery.Controls
         /// <summary>
         /// The icon to paint.
         /// </summary>
-        private Icon m_sysIcon;
+        private readonly Icon m_sysIcon;
 
         /// <summary>
         /// Paint the System Icon in the top left corner.

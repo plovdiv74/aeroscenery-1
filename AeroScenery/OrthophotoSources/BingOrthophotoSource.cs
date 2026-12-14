@@ -9,7 +9,7 @@ namespace AeroScenery.OrthophotoSources
     {
         public static string DefaultUrlTemplate = "http://ecn.t1.tiles.virtualearth.net/tiles/a{0}.jpeg?g=42";
 
-        private string urlTemplate;
+        private readonly string urlTemplate;
 
         public BingOrthophotoSource(string urlTemplate)
         {

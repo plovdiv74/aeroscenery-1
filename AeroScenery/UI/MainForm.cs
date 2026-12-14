@@ -27,20 +27,20 @@ namespace AeroScenery
         public Dictionary<string, GridSquareViewModel> DownloadedAFS2GridSquares;
         public AFS2GridSquare SelectedAFS2GridSquare;
 
-        private AFS2Grid afs2Grid;
-        private List<DownloadThreadProgressControl> downloadThreadProgressControls;
+        private readonly AFS2Grid afs2Grid;
+        private readonly List<DownloadThreadProgressControl> downloadThreadProgressControls;
         private Point mapMouseDownLocation;
         private IDataRepository dataRepository;
-        private GridSquareMapper gridSquareMapper;
+        private readonly GridSquareMapper gridSquareMapper;
         private GMapOverlay activeGridSquareOverlay;
         private bool actionsRunning;
         private readonly ILog log = LogManager.GetLogger("AeroScenery");
-        private GMapControlManager gMapControlManager;
+        private readonly GMapControlManager gMapControlManager;
 
         // Airport related
 
-        private SceneryInstaller sceneryInstaller;
-        private FileManager fileManager;
+        private readonly SceneryInstaller sceneryInstaller;
+        private readonly FileManager fileManager;
 
         // Whether we have finished initially updating the UI with settings
         // We can therefore ignore control events until this is true

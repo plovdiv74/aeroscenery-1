@@ -10,9 +10,9 @@ namespace AeroScenery.Controls
     {
         private Control m_popedContainer;
 
-        private ToolStripControlHost m_host;
+        private readonly ToolStripControlHost m_host;
         
-        private bool m_fade = true;
+        private readonly bool m_fade = true;
 
 
    
