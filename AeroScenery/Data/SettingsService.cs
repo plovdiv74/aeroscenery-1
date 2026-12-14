@@ -31,7 +31,7 @@ namespace AeroScenery.Data
 
             string myDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
-            settingsFilePath = String.Format("{0}{1}AeroScenery{2}settings.xml", myDocumentsPath, 
+            settingsFilePath = String.Format("{0}{1}AeroScenery{2}settings.xml", myDocumentsPath,
                 Path.DirectorySeparatorChar, Path.DirectorySeparatorChar);
 
             if (File.Exists(settingsFilePath))
@@ -294,48 +294,48 @@ namespace AeroScenery.Data
         }
 
         public void CheckConfiguredDirectories(Settings settings)
+        {
+            string myDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+
+            if (!Directory.Exists(settings.AeroSceneryDBDirectory))
             {
-                string myDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                string aeroSceneryDBDirectoryPath = myDocumentsPath + @"\AeroScenery\database\";
 
-                if (!Directory.Exists(settings.AeroSceneryDBDirectory))
+                if (!Directory.Exists(aeroSceneryDBDirectoryPath))
                 {
-                    string aeroSceneryDBDirectoryPath = myDocumentsPath + @"\AeroScenery\database\";
-
-                    if (!Directory.Exists(aeroSceneryDBDirectoryPath))
-                    {
-                        Directory.CreateDirectory(aeroSceneryDBDirectoryPath);
-                    }
-
-                    settings.AeroSceneryDBDirectory = aeroSceneryDBDirectoryPath;
-
-                    var messageBox = new CustomMessageBox("The configured AeroScenery database directory does not exist. It will be reset to " + aeroSceneryDBDirectoryPath + ".",
-                        "AeroScenery",
-                        MessageBoxIcon.Warning);
-
-                    messageBox.ShowDialog();
+                    Directory.CreateDirectory(aeroSceneryDBDirectoryPath);
                 }
 
-                if (!Directory.Exists(settings.WorkingDirectory))
-                {
-                    string aeroSceneryWorkingDirectoryPath = myDocumentsPath + @"\AeroScenery\working\";
+                settings.AeroSceneryDBDirectory = aeroSceneryDBDirectoryPath;
 
-                    if (!Directory.Exists(aeroSceneryWorkingDirectoryPath))
-                    {
-                        Directory.CreateDirectory(aeroSceneryWorkingDirectoryPath);
-                    }
+                var messageBox = new CustomMessageBox("The configured AeroScenery database directory does not exist. It will be reset to " + aeroSceneryDBDirectoryPath + ".",
+                    "AeroScenery",
+                    MessageBoxIcon.Warning);
 
-                    settings.WorkingDirectory = aeroSceneryWorkingDirectoryPath;
-
-
-                    var messageBox = new CustomMessageBox("The configured AeroScenery working directory does not exist. It will be reset to " + aeroSceneryWorkingDirectoryPath + ".",
-                        "AeroScenery",
-                        MessageBoxIcon.Warning);
-
-                    messageBox.ShowDialog();
-                }
-
-                SaveSettings(settings);
+                messageBox.ShowDialog();
             }
+
+            if (!Directory.Exists(settings.WorkingDirectory))
+            {
+                string aeroSceneryWorkingDirectoryPath = myDocumentsPath + @"\AeroScenery\working\";
+
+                if (!Directory.Exists(aeroSceneryWorkingDirectoryPath))
+                {
+                    Directory.CreateDirectory(aeroSceneryWorkingDirectoryPath);
+                }
+
+                settings.WorkingDirectory = aeroSceneryWorkingDirectoryPath;
+
+
+                var messageBox = new CustomMessageBox("The configured AeroScenery working directory does not exist. It will be reset to " + aeroSceneryWorkingDirectoryPath + ".",
+                    "AeroScenery",
+                    MessageBoxIcon.Warning);
+
+                messageBox.ShowDialog();
+            }
+
+            SaveSettings(settings);
+        }
 
     }
 }

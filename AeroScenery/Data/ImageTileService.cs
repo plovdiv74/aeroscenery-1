@@ -23,7 +23,7 @@ namespace AeroScenery.Data
                 }
 
                 xs = null;
-            });      
+            });
         }
 
         public async Task<List<ImageTile>> LoadImageTilesAsync(string directory)

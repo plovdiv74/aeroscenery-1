@@ -19,7 +19,7 @@ namespace AeroScenery.AFS2
 
         public PointLatLng GetCenter()
         {
-            return MidPoint(Coordinates[0], Coordinates[2]);         
+            return MidPoint(Coordinates[0], Coordinates[2]);
         }
 
         private PointLatLng MidPoint(PointLatLng posA, PointLatLng posB)
@@ -80,7 +80,7 @@ namespace AeroScenery.AFS2
         {
             get
             {
-                return Coordinates[3].Lat;            
+                return Coordinates[3].Lat;
             }
         }
 

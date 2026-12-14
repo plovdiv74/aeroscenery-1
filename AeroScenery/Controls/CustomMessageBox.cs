@@ -24,7 +24,7 @@ namespace AeroScenery.Controls
         public CustomMessageBox(string message, string title)
             : this(message, title, MessageBoxIcon.None)
         {
-            
+
         }
 
         /// <summary>
@@ -192,7 +192,7 @@ namespace AeroScenery.Controls
         {
             SetCheckbox(text, false);
         }
-        
+
         /// <summary>
         /// Enables the checkbox and the default checked state.
         /// </summary>

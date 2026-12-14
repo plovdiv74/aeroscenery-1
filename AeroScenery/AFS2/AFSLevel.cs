@@ -9,7 +9,7 @@
 
         public AFSLevel()
         {
-            IsChecked = false;        
+            IsChecked = false;
         }
 
         public AFSLevel(string name, int level)

@@ -116,7 +116,10 @@ namespace AeroScenery.AFS4
             var polygon = new Polygon
             {
                 Rings = new double[numParts][],
-                MinX = double.MaxValue, MinY = double.MaxValue, MaxX = double.MinValue, MaxY = double.MinValue,
+                MinX = double.MaxValue,
+                MinY = double.MaxValue,
+                MaxX = double.MinValue,
+                MaxY = double.MinValue,
             };
             int pointsAt = 4 * numParts;
             for (int part = 0; part < numParts; part++)

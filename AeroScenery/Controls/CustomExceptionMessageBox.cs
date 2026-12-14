@@ -215,10 +215,10 @@ namespace AeroScenery.Controls
             int requiredWidth = messageLbl.Location.X + messageLbl.Size.Width + FORM_X_MARGIN;
             requiredWidth = requiredWidth > m_minButtonRowWidth ? requiredWidth : m_minButtonRowWidth;
 
-            int requiredHeight = messageLbl.Location.Y + 
+            int requiredHeight = messageLbl.Location.Y +
                 messageLbl.Size.Height - btn2.Location.Y +
-                exceptionTextBox.Height + 
-                ClientSize.Height 
+                exceptionTextBox.Height +
+                ClientSize.Height
                 + TEXT_Y_MARGIN;
 
             int minSetWidth = ClientSize.Width > m_minWidth ? ClientSize.Width : m_minWidth;

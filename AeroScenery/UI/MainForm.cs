@@ -295,7 +295,7 @@ namespace AeroScenery
             //this.shutdownCheckbox.Enabled = true;
 
             // Only re-enable these if run custom actions is selected
-            if(AeroSceneryManager.Instance.Settings.ActionSet == ActionSet.Custom)
+            if (AeroSceneryManager.Instance.Settings.ActionSet == ActionSet.Custom)
             {
                 downloadImageTileCheckBox.Enabled = true;
                 writeTtcFilesCheckBox.Enabled = true;
@@ -603,7 +603,7 @@ namespace AeroScenery
         }
 
         private void openInBingMApsToolStripMenuItem_Click(object sender, EventArgs e)
-        {       
+        {
             if (SelectedAFS2GridSquare != null)
             {
                 var selectedGridSquare = SelectedAFS2GridSquare;
@@ -634,8 +634,8 @@ namespace AeroScenery
                 }
                 else
                 {
-                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", SelectedAFS2GridSquare.Name), 
-                        "AeroScenery", 
+                    var messageBox = new CustomMessageBox(String.Format("There is no image folder yet for grid square {0}", SelectedAFS2GridSquare.Name),
+                        "AeroScenery",
                         MessageBoxIcon.Information);
 
                     messageBox.ShowDialog();
@@ -685,7 +685,7 @@ namespace AeroScenery
         {
             var settings = AeroSceneryManager.Instance.Settings;
 
-            switch(imageSourceComboBox.SelectedIndex)
+            switch (imageSourceComboBox.SelectedIndex)
             {
                 // Bing
                 case 0:
@@ -693,7 +693,7 @@ namespace AeroScenery
                     break;
                 // Google
                 case 1:
-                    settings.OrthophotoSource = OrthoPhotoSources.OrthophotoSource.Google;                
+                    settings.OrthophotoSource = OrthoPhotoSources.OrthophotoSource.Google;
                     break;
                 // USGS
                 case 2:
@@ -779,7 +779,7 @@ namespace AeroScenery
                 var settings = AeroSceneryManager.Instance.Settings;
 
                 //var checkedLevel = e.Index + 9;
-                var afsLevel = (AFSLevel)afsLevelsCheckBoxList.Items[e.Index];                
+                var afsLevel = (AFSLevel)afsLevelsCheckBoxList.Items[e.Index];
                 var checkedLevel = afsLevel.Level;
 
                 if (e.NewValue == CheckState.Checked)
@@ -796,7 +796,7 @@ namespace AeroScenery
                 {
                     e.NewValue = e.CurrentValue;
 
-                    CustomMessageBox message = new CustomMessageBox("You cannnot selected an AFS Level bigger than the grid square selection size.", 
+                    CustomMessageBox message = new CustomMessageBox("You cannnot selected an AFS Level bigger than the grid square selection size.",
                         "AeroScenery", MessageBoxIcon.Information);
 
                     message.ShowDialog();
@@ -1066,7 +1066,7 @@ namespace AeroScenery
 
                     if (zoomLevel > 16)
                     {
-                        afsLevels.Add(14);                    
+                        afsLevels.Add(14);
                     }
 
                     if (zoomLevel > 17)
@@ -1203,7 +1203,7 @@ namespace AeroScenery
 
         private void mapTypeToolStripDropDown_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            switch(e.ClickedItem.Tag)
+            switch (e.ClickedItem.Tag)
             {
                 case "GoogleHybrid":
                     mainMap.MapProvider = GMapProviders.GoogleHybridMap;

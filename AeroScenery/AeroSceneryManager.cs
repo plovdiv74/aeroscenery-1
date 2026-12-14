@@ -231,7 +231,8 @@ namespace AeroScenery
                         log.Info("Calculating Image Tiles To Download");
 
 
-                        var imageTilesTask = Task.Run(() => {
+                        var imageTilesTask = Task.Run(() =>
+                        {
 
                             // Get a list of all the image tiles we need to download
                             switch (settings.OrthophotoSource)

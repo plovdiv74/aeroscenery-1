@@ -143,7 +143,7 @@ namespace AeroScenery.AFS2
             errorSb.AppendLine("There was an error renaming the directory");
             errorSb.AppendLine(sourceDirectory);
             errorSb.AppendLine("to");
-            errorSb.AppendLine( destinationDirectory);
+            errorSb.AppendLine(destinationDirectory);
             errorSb.AppendLine("");
             errorSb.AppendLine("Please close any files in that directory and restart AeroScenery.");
             errorSb.AppendLine("Also check that the destination directory doesn't exist.");

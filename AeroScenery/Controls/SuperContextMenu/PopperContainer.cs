@@ -11,11 +11,11 @@ namespace AeroScenery.Controls
         private Control m_popedContainer;
 
         private readonly ToolStripControlHost m_host;
-        
+
         private readonly bool m_fade = true;
 
 
-   
+
 
         public PopperContainer(Control popedControl)
         {
@@ -30,21 +30,21 @@ namespace AeroScenery.Controls
 
             m_host = new ToolStripControlHost(popedControl);
             m_host.AutoSize = false;//make it take the same room as the poped control
-       
+
             Padding = Margin = m_host.Padding = m_host.Margin = Padding.Empty;
-            
+
             popedControl.Location = Point.Empty;
-            
+
             Items.Add(m_host);
-            
-            popedControl.Disposed += delegate(object sender, EventArgs e)
+
+            popedControl.Disposed += delegate (object sender, EventArgs e)
             {
                 popedControl = null;
                 Dispose(true);// this popup container will be disposed immediately after disposion of the contained control
             };
         }
 
-        
+
 
 
         protected override bool ProcessDialogKey(Keys keyData)
@@ -56,21 +56,21 @@ namespace AeroScenery.Controls
         }
 
 
-        
-        
-     
-        
+
+
+
+
         public void Show(Control control)
         {
             if (control == null)
                 throw new ArgumentNullException("control");
-        
+
             Show(control, control.ClientRectangle);
         }
 
         public void Show(Form f, Point p)
         {
-            Show(f, new Rectangle(p,new Size(0,0)));
+            Show(f, new Rectangle(p, new Size(0, 0)));
 
         }
 
@@ -78,26 +78,26 @@ namespace AeroScenery.Controls
         {
             if (control == null)
                 throw new ArgumentNullException("control");
-           
+
 
             Point location = control.PointToScreen(new Point(area.Left, area.Top + area.Height));
-            
+
             Rectangle screen = Screen.FromControl(control).WorkingArea;
-            
+
             if (location.X + Size.Width > (screen.Left + screen.Width))
                 location.X = (screen.Left + screen.Width) - Size.Width;
-            
+
             if (location.Y + Size.Height > (screen.Top + screen.Height))
                 location.Y -= Size.Height + area.Height;
-                    
+
             location = control.PointToClient(location);
-            
+
             Show(control, location, ToolStripDropDownDirection.BelowRight);
         }
 
-        
-        
-        
+
+
+
         private const int frames = 5;
         private const int totalduration = 100;
         private const int frameduration = totalduration / frames;
@@ -120,7 +120,7 @@ namespace AeroScenery.Controls
         }
 
 
-               
+
 
         protected override void OnOpening(CancelEventArgs e)
         {
@@ -135,13 +135,13 @@ namespace AeroScenery.Controls
         protected override void OnOpened(EventArgs e)
         {
             m_popedContainer.Focus();
-            
+
             base.OnOpened(e);
         }
 
 
 
-        
+
 
     }
 }

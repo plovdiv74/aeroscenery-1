@@ -19,7 +19,7 @@ namespace AeroScenery.Controls
                     Parent.Hide();
                     return true;
                 }
-            
+
             if ((keyData & Keys.Enter) == Keys.Enter)
             {
                 if (ActiveControl is Button)
@@ -28,11 +28,11 @@ namespace AeroScenery.Controls
                     return true;
                 }
             }
-            
+
             return base.ProcessDialogKey(keyData);
         }
 
-  
+
 
     }
 }

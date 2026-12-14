@@ -50,7 +50,7 @@ namespace AeroScenery.OrthophotoSources
                     GoogleHelper.TileXYToLatLong(currentTileX, currentTileY, zoomLevel, out currentTileNorthLatitude, out currentTileWestLongitude);
 
                     // Get the lat long of the tile "to the left and down", which will give us the south and east edge of the previous tile
-                    GoogleHelper.TileXYToLatLong(currentTileX+1, currentTileY+1, zoomLevel, out currentTileSouthLatitude, out currentTileEastLongitude);
+                    GoogleHelper.TileXYToLatLong(currentTileX + 1, currentTileY + 1, zoomLevel, out currentTileSouthLatitude, out currentTileEastLongitude);
 
                     ImageTile tile = new ImageTile();
                     tile.Width = 256;
