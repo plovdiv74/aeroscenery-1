@@ -34,7 +34,7 @@ namespace AeroScenery
 
         private ImageTileService imageTileService;
 
-        private Common.Settings settings;
+        private Settings settings;
 
         private SettingsService settingsService;
 
@@ -80,7 +80,7 @@ namespace AeroScenery
         {
             get
             {
-                if (AeroSceneryManager.aeroSceneryManager == null)
+                if (aeroSceneryManager == null)
                 {
                     aeroSceneryManager = new AeroSceneryManager();
                 }
@@ -174,7 +174,7 @@ namespace AeroScenery
             {
                 imageTiles.Clear();
                 imageTiles = null;
-                System.GC.Collect();
+                GC.Collect();
             }
 
         }
@@ -187,7 +187,7 @@ namespace AeroScenery
             {
                 imageTiles.Clear();
                 imageTiles = null;
-                System.GC.Collect();
+                GC.Collect();
             }
 
         }
@@ -344,7 +344,7 @@ namespace AeroScenery
                 {
                     imageTiles.Clear();
                     imageTiles = null;
-                    System.GC.Collect();
+                    GC.Collect();
                 }
             }
 

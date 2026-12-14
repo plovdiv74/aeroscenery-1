@@ -29,7 +29,7 @@ namespace AeroScenery
 
         private AFS2Grid afs2Grid;
         private List<DownloadThreadProgressControl> downloadThreadProgressControls;
-        private AeroScenery.Common.Point mapMouseDownLocation;
+        private Point mapMouseDownLocation;
         private IDataRepository dataRepository;
         private GridSquareMapper gridSquareMapper;
         private GMapOverlay activeGridSquareOverlay;
@@ -180,11 +180,11 @@ namespace AeroScenery
             // Action set
             switch (settings.ActionSet)
             {
-                case Common.ActionSet.Custom:
+                case ActionSet.Custom:
                     actionSetComboBox.SelectedIndex = 1;
                     SetCustomActions();
                     break;
-                case Common.ActionSet.Default:
+                case ActionSet.Default:
                     actionSetComboBox.SelectedIndex = 0;
                     SetDefaultActions();
                     break;
@@ -544,15 +544,15 @@ namespace AeroScenery
 
         private void MainMap_MouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button == System.Windows.Forms.MouseButtons.Left)
+            if (e.Button == MouseButtons.Left)
             {
-                mapMouseDownLocation = new AeroScenery.Common.Point(e.X, e.Y);
+                mapMouseDownLocation = new Point(e.X, e.Y);
             }
         }
 
         private void MainMap_MouseUp(object sender, MouseEventArgs e)
         {
-            if (mapMouseDownLocation != null && e.Button == System.Windows.Forms.MouseButtons.Left)
+            if (mapMouseDownLocation != null && e.Button == MouseButtons.Left)
             {
                 var mouseUpLocation = new System.Drawing.Point(e.X, e.Y);
 
@@ -712,12 +712,12 @@ namespace AeroScenery
                 {
                     // Default
                     case 0:
-                        AeroSceneryManager.Instance.Settings.ActionSet = Common.ActionSet.Default;
+                        AeroSceneryManager.Instance.Settings.ActionSet = ActionSet.Default;
                         SetDefaultActions();
                         break;
                     // Custom
                     case 1:
-                        AeroSceneryManager.Instance.Settings.ActionSet = Common.ActionSet.Custom;
+                        AeroSceneryManager.Instance.Settings.ActionSet = ActionSet.Custom;
                         SetCustomActions();
                         break;
                 }

@@ -279,7 +279,7 @@ namespace AeroScenery.FileManagement
                 catch (IOException)
                 {
                 }
-                catch (System.UnauthorizedAccessException)
+                catch (UnauthorizedAccessException)
                 {
                 }
 

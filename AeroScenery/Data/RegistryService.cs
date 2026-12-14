@@ -68,7 +68,7 @@ namespace AeroScenery.Data
             if (key.GetValue(name) != null)
             {
                 T result = defaultValue;
-                Enum.TryParse<T>(key.GetValue(name).ToString(), out result);
+                Enum.TryParse(key.GetValue(name).ToString(), out result);
 
                 return result;
             }
@@ -125,9 +125,9 @@ namespace AeroScenery.Data
 
                 settings.DownloadImageTiles = key.GetValueAsBoolean("DownloadImageTiles", true);
                 settings.InstallScenery = key.GetValueAsBoolean("InstallScenery", false);
-                settings.ActionSet = key.GetValueAsEnum<ActionSet>("ActionSet", ActionSet.Default);
+                settings.ActionSet = key.GetValueAsEnum("ActionSet", ActionSet.Default);
 
-                settings.OrthophotoSource = key.GetValueAsEnum<OrthophotoSource>("OrthophotoSource", OrthophotoSource.Google);
+                settings.OrthophotoSource = key.GetValueAsEnum("OrthophotoSource", OrthophotoSource.Google);
                 settings.ZoomLevel = key.GetValueAsInteger("ZoomLevel", 17);
 
                 // Less than 12 used to be possible

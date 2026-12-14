@@ -16,7 +16,7 @@ namespace AeroScenery.Common
     /// exposure of any response header of the last request,
     /// ability to modify the request before it is send.
     /// </summary>
-    /// <seealso cref="System.Net.WebClient" />
+    /// <seealso cref="WebClient" />
     public class BetterWebClient : WebClient
     {
         private WebRequest _request = null;

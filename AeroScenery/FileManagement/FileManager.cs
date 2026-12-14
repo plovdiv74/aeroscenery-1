@@ -17,12 +17,12 @@ namespace AeroScenery.FileManagement
         {
             var task = Task.Run(() =>
             {
-                System.IO.DirectoryInfo di = new DirectoryInfo(gridSquareDirectory);
+                DirectoryInfo di = new DirectoryInfo(gridSquareDirectory);
 
                 // Loop through the outer directories for orthophoto sources, "g", "b", "usgs"
                 foreach (DirectoryInfo directoryInfo in di.GetDirectories())
                 {
-                    System.IO.DirectoryInfo innerDirectoryInfo = new DirectoryInfo(directoryInfo.FullName);
+                    DirectoryInfo innerDirectoryInfo = new DirectoryInfo(directoryInfo.FullName);
 
                     foreach (DirectoryInfo dir in innerDirectoryInfo.GetDirectories())
                     {

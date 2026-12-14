@@ -55,7 +55,7 @@ namespace AeroScenery.Controls
             m_sysIcon = icon;
 
             if (m_sysIcon == null)
-                messageLbl.Location = new System.Drawing.Point(FORM_X_MARGIN, FORM_Y_MARGIN);
+                messageLbl.Location = new Point(FORM_X_MARGIN, FORM_Y_MARGIN);
         }
 
         /// <summary>
