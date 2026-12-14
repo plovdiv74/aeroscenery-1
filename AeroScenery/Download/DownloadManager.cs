@@ -109,7 +109,7 @@ namespace AeroScenery.Download
                                     var waitTimeSpan = new TimeSpan(waitTime * TimeSpan.TicksPerMillisecond);
                                     await Task.Delay(waitTimeSpan);
 
-                                    DownloadFile(httpClient, cookieContainer, imageTiles[j], downloadDirectory, orthophotoSource);
+                                    DownloadFile(httpClient, imageTiles[j], downloadDirectory, orthophotoSource);
                                 }
 
                                 // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
@@ -144,7 +144,7 @@ namespace AeroScenery.Download
                                         var waitTimeSpan = new TimeSpan(waitTime * TimeSpan.TicksPerMillisecond);
                                         await Task.Delay(waitTimeSpan);
 
-                                        DownloadFile(httpClient, cookieContainer, imageTiles[index], downloadDirectory, orthophotoSource);
+                                        DownloadFile(httpClient, imageTiles[index], downloadDirectory, orthophotoSource);
                                     }
 
                                     // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
@@ -176,14 +176,9 @@ namespace AeroScenery.Download
             }
         }
 
-        private void DownloadFile(HttpClient httpClient, CookieContainer cookieContainer, ImageTile imageTile, string path, OrthophotoSource orthophotoSource)
+        private void DownloadFile(HttpClient httpClient, ImageTile imageTile, string path, OrthophotoSource orthophotoSource)
         {
             string fullFilePath = path + imageTile.FileName + "." + imageTile.ImageExtension;
-
-            cookieContainer = new CookieContainer();
-            cookieContainer.Add(new Uri(imageTile.URL), new Cookie("APISID", Guid.NewGuid().ToString()));
-            cookieContainer.Add(new Uri(imageTile.URL), new Cookie("NID", "119=" + Guid.NewGuid().ToString()));
-            cookieContainer.Add(new Uri(imageTile.URL), new Cookie("NID", "129=" + Guid.NewGuid().ToString()));
 
             httpClient.DefaultRequestHeaders.Clear();
             httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(AeroSceneryManager.Instance.Settings.UserAgent);

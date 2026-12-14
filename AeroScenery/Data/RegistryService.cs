@@ -23,57 +23,26 @@ namespace AeroScenery.Data
             return null;
         }
 
+        // A missing or unparsable value gives the default (TryParse sets its out argument even when it fails)
+
         public static bool GetValueAsBoolean(this RegistryKey key, string name, bool defaultValue)
         {
-            if (key.GetValue(name) != null)
-            {
-                bool result = defaultValue;
-                bool.TryParse(key.GetValue(name).ToString(), out result);
-
-                return result;
-            }
-
-            return defaultValue;
+            return bool.TryParse(key.GetValueAsString(name), out bool result) ? result : defaultValue;
         }
 
         public static int GetValueAsInteger(this RegistryKey key, string name, int defaultValue)
         {
-            if (key.GetValue(name) != null)
-            {
-                int result = defaultValue;
-                int.TryParse(key.GetValue(name).ToString(), out result);
-
-                return result;
-
-            }
-
-            return defaultValue;
+            return int.TryParse(key.GetValueAsString(name), out int result) ? result : defaultValue;
         }
 
         public static double GetValueAsDouble(this RegistryKey key, string name, double defaultValue)
         {
-            if (key.GetValue(name) != null)
-            {
-                double result = defaultValue;
-                double.TryParse(key.GetValue(name).ToString(), out result);
-
-                return result;
-            }
-
-            return defaultValue;
+            return double.TryParse(key.GetValueAsString(name), out double result) ? result : defaultValue;
         }
 
         public static T GetValueAsEnum<T>(this RegistryKey key, string name, T defaultValue) where T : struct
         {
-            if (key.GetValue(name) != null)
-            {
-                T result = defaultValue;
-                Enum.TryParse(key.GetValue(name).ToString(), out result);
-
-                return result;
-            }
-
-            return defaultValue;
+            return Enum.TryParse(key.GetValueAsString(name), out T result) ? result : defaultValue;
         }
     }
 
