@@ -32,8 +32,6 @@ namespace AeroScenery
 
         private static AeroSceneryManager aeroSceneryManager;
 
-        private readonly ImageTileService imageTileService;
-
         private Settings settings;
 
         private readonly SettingsService settingsService;
@@ -51,7 +49,6 @@ namespace AeroScenery
         public AeroSceneryManager()
         {
             downloadManager = new DownloadManager();
-            imageTileService = new ImageTileService();
             settingsService = new SettingsService();
             gridSquareMapper = new GridSquareMapper();
             dataRepository = new SqlLiteDataRepository();
@@ -678,12 +675,6 @@ namespace AeroScenery
                 }
             }
 
-        }
-
-
-        public bool AllImageTilesDownloaded(List<ImageTile> imageTiles)
-        {
-            return true;
         }
 
         public void SaveSettings()

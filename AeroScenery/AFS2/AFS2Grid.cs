@@ -56,7 +56,7 @@ namespace AeroScenery.AFS2
             // SE            
             var seCornerWorldGridY = Math.Floor(outY);
 
-            var seCornerWorldGridX = 0;
+            int seCornerWorldGridX;
             if (Math.Ceiling(outX) == nwCornerWorldGridX)
             {
                 seCornerWorldGridX = (int)Math.Ceiling(outX + 0.75);

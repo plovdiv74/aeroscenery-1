@@ -359,7 +359,7 @@ namespace AeroScenery.AFS4
             }
 
             // Power iteration, starting from the axis of largest spread.
-            double ar = 1, ag = 1, ab = 1;
+            double ar, ag, ab;
             if (crr >= cgg && crr >= cbb) { ar = crr; ag = crg; ab = crb; }
             else if (cgg >= cbb) { ar = crg; ag = cgg; ab = cgb; }
             else { ar = crb; ag = cgb; ab = cbb; }

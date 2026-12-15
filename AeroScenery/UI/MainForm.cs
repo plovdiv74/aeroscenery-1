@@ -665,7 +665,6 @@ namespace AeroScenery
 
                             fileOperationProgressForm.FileOperationTask = deleteTask;
                             await fileOperationProgressForm.DoTaskAsync();
-                            fileOperationProgressForm = null;
                         }
                     }
 
@@ -1272,9 +1271,7 @@ namespace AeroScenery
 
                     if (result == DialogResult.Yes)
                     {
-                        var tileFiles = new List<string>();
-
-                        var duplicateResult = sceneryInstaller.CheckForDuplicateTiles(SelectedAFS2GridSquare, out tileFiles);
+                        var duplicateResult = sceneryInstaller.CheckForDuplicateTiles(SelectedAFS2GridSquare, out List<string> tileFiles);
 
                         if (tileFiles.Count == 0)
                         {
@@ -1294,7 +1291,6 @@ namespace AeroScenery
 
                             fileOperationProgressForm.FileOperationTask = installTask;
                             await fileOperationProgressForm.DoTaskAsync();
-                            fileOperationProgressForm = null;
 
                             if (installTask.Result != null)
                             {

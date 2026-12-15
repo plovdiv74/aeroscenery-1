@@ -204,7 +204,6 @@ namespace AeroScenery.Controls
         private const int FORM_Y_MARGIN = 10;
         private const int FORM_X_MARGIN = 16;
         private const int BUTTON_SPACE = 5;
-        private const int CHECKBOX_SPACE = 15;
         private const int TEXT_Y_MARGIN = 30;
 
         /// <summary>

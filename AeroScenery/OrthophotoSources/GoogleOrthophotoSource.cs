@@ -22,19 +22,15 @@ namespace AeroScenery.OrthophotoSources
 
             // Just to make the code more readable
             var northWestCorner = afs2GridSquare.Coordinates[0];
-            var northEastCorner = afs2GridSquare.Coordinates[1];
             var southEastCorner = afs2GridSquare.Coordinates[2];
-            var southWestCorner = afs2GridSquare.Coordinates[3];
 
             // Get the tile X & Y of the frst tile
-            int tileX = 0;
-            int tileY = 0;
-            GoogleHelper.LatLongToTileXY(northWestCorner.Lat, northWestCorner.Lng, zoomLevel, out tileX, out tileY);
+            GoogleHelper.LatLongToTileXY(northWestCorner.Lat, northWestCorner.Lng, zoomLevel, out int tileX, out int tileY);
 
-            double currentTileNorthLatitude = 0;
-            double currentTileSouthLatitude = 0;
-            double currentTileWestLongitude = 0;
-            double currentTileEastLongitude = 0;
+            double currentTileNorthLatitude;
+            double currentTileSouthLatitude;
+            double currentTileWestLongitude;
+            double currentTileEastLongitude;
 
             int currentTileX = tileX;
             int currentTileY = tileY;
