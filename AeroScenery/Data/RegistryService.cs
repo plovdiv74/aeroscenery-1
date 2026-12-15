@@ -35,11 +35,6 @@ namespace AeroScenery.Data
             return int.TryParse(key.GetValueAsString(name), out int result) ? result : defaultValue;
         }
 
-        public static double GetValueAsDouble(this RegistryKey key, string name, double defaultValue)
-        {
-            return double.TryParse(key.GetValueAsString(name), out double result) ? result : defaultValue;
-        }
-
         public static T GetValueAsEnum<T>(this RegistryKey key, string name, T defaultValue) where T : struct
         {
             return Enum.TryParse(key.GetValueAsString(name), out T result) ? result : defaultValue;
