@@ -21,6 +21,11 @@ Read it before changing behaviour, and keep it up to date when behaviour changes
 - There is **no test project**. You verify a change by running the app and checking its output. TTC/TTH output is
   checked with the separate `afsd` tool (`D:\Repos\afsd`): `afsd <tile>.ttc` renders a north-up PNG, and `afsd -dds`
   writes a DDS file with its mips. In-sim checks are done by the user.
+- Unreferenced code: `dotnet run --project tools/unused -- AeroScenery/AeroScenery.sln [Debug|Release]` (Roslyn
+  SymbolFinder). Check its hits by hand: code under `#if RELEASE` only counts in a Release run, and public settable
+  properties may be used by reflection (XmlSerializer, Dapper).
+- Close or reload the project in Visual Studio before changing `AeroScenery.csproj` from outside: a stale project in
+  VS writes its old file list back on its next save.
 
 ## Architecture
 
