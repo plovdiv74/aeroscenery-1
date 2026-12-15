@@ -9,7 +9,6 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Xml.Serialization;
 
 namespace AeroScenery.Download
 {
@@ -41,8 +40,8 @@ namespace AeroScenery.Download
             {
                 log.InfoFormat("Beginning download of {0} image tiles from {1}", imageTiles.Count, orthophotoSource.ToString());
 
-                // What is already on disk, listed once: only tiles without an image file are downloaded, and .aero
-                // files that exist aren't written again, so a rerun only fills the gaps.
+                // What is already on disk, listed once: only tiles without an image file are downloaded, so a rerun
+                // only fills the gaps.
                 var existingFiles = new HashSet<string>(
                     Directory.Exists(downloadDirectory) ? Directory.EnumerateFiles(downloadDirectory).Select(Path.GetFileName) : Enumerable.Empty<string>(),
                     StringComparer.OrdinalIgnoreCase);
@@ -61,9 +60,6 @@ namespace AeroScenery.Download
 
                     tasks.Add(Task.Run(async () =>
                     {
-                        var xmlSerializer = new XmlSerializer(typeof(ImageTile));
-
-
                         var maxWait = AeroSceneryManager.Instance.Settings.DownloadWaitMs.Value + AeroSceneryManager.Instance.Settings.DownloadWaitRandomMs.Value;
                         var minWait = AeroSceneryManager.Instance.Settings.DownloadWaitMs.Value - AeroSceneryManager.Instance.Settings.DownloadWaitRandomMs.Value;
                         Random random = new Random();
@@ -112,12 +108,6 @@ namespace AeroScenery.Download
                                     DownloadFile(httpClient, imageTiles[j], downloadDirectory, orthophotoSource);
                                 }
 
-                                // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
-                                if (imageTiles != null && imageTiles.Count > 0 && !existingFiles.Contains(imageTiles[j].FileName + ".aero"))
-                                {
-                                    SaveImageTileAeroFile(xmlSerializer, imageTiles[j], downloadDirectory);
-                                }
-
                                 downloadThreadProgress.FilesDownloaded++;
                                 threadProgress.Report(downloadThreadProgress);
 
@@ -147,13 +137,6 @@ namespace AeroScenery.Download
                                         DownloadFile(httpClient, imageTiles[index], downloadDirectory, orthophotoSource);
                                     }
 
-                                    // We nee to re-eval this. If the user has cancelled, image tiles will be cleared
-                                    if (imageTiles != null && imageTiles.Count > 0 && !existingFiles.Contains(imageTiles[index].FileName + ".aero"))
-                                    {
-                                        SaveImageTileAeroFile(xmlSerializer, imageTiles[index], downloadDirectory);
-                                    }
-
-
                                     downloadThreadProgress.FilesDownloaded++;
                                     threadProgress.Report(downloadThreadProgress);
 
@@ -164,8 +147,6 @@ namespace AeroScenery.Download
 
 
                         }
-
-                        xmlSerializer = null;
 
                     }, cancellationTokenSource.Token));
                 }
@@ -262,14 +243,5 @@ namespace AeroScenery.Download
             return (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF) ||
                    (bytes.Length >= 4 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47);
         }
-
-        private void SaveImageTileAeroFile(XmlSerializer xmlSerializer, ImageTile imageTile, string path)
-        {
-            using (TextWriter tw = new StreamWriter(path + imageTile.FileName + ".aero"))
-            {
-                xmlSerializer.Serialize(tw, imageTile);
-            }
-        }
-
     }
 }
