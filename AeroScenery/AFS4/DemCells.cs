@@ -252,10 +252,6 @@ namespace AeroScenery.AFS4
             }
         }
 
-        public ElevationSource Source { get { return chain[0]; } }
-
-        public IEnumerable<ElevationSource> Chain { get { return chain; } }
-
         /// <summary>
         /// The cells (south-west corners) covering a lon/lat box, with one cell of margin where the box comes within
         /// marginDegrees of a cell edge (bilinear needs the neighbour's first samples).

@@ -62,17 +62,6 @@ namespace AeroScenery.Data
 
 
 
-        public void DeleteGridSquare(GridSquare gridSquare)
-        {
-            using (var con = DbConnection())
-            {
-                var query = @"DELETE FROM GridSquares WHERE GridSquareId=@GridSquareId;";
-
-                con.Open();
-                con.Query(query, gridSquare);
-            }
-        }
-
         public void DeleteGridSquare(string gridSquareName)
         {
             using (var con = DbConnection())

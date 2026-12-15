@@ -859,12 +859,6 @@ namespace AeroScenery
             childTaskLabel.Text = childTask;
         }
 
-        public void UpdateTaskLabels(string parentTask, string childTask)
-        {
-            parentTaskLabel.Text = parentTask;
-            childTaskLabel.Text = childTask;
-        }
-
         public bool ActionsRunning
         {
             get

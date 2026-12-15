@@ -29,11 +29,6 @@ namespace AeroScenery.AFS4
             return (ushort)(v < 0 ? 0 : (v > 65535 ? 65535 : v));
         }
 
-        public static double Metres(ushort sample)
-        {
-            return MinHeight + sample * (double)(MaxHeight - MinHeight) / 65535;
-        }
-
         /// <summary>
         /// Writes a tth of the given level from 1028 x 1028 samples (rows from the south).
         /// </summary>

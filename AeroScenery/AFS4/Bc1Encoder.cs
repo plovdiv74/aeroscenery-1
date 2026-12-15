@@ -25,14 +25,7 @@ namespace AeroScenery.AFS4
         /// <summary>
         /// Encodes an RGB image (3 bytes per pixel, rows packed, the first row at the top of the texture) into
         /// output[offset..]. Images smaller than a block (2x2, 1x1) repeat their edge pixels.
-        /// </summary>
-        public static void Encode(byte[] rgb, int width, int height, byte[] output, int offset)
-        {
-            Encode(rgb, null, width, height, output, offset);
-        }
-
-        /// <summary>
-        /// As above, with a transparency mask (one byte per pixel, 0 transparent; null if all opaque). A block with
+        /// With a transparency mask (one byte per pixel, 0 transparent; null if all opaque), a block with
         /// transparent pixels is encoded in BC1's 3-colour mode (c0 &lt;= c1: the two endpoint colours, their
         /// midpoint, and index 3 = transparent); fully opaque blocks are encoded exactly as without a mask.
         /// </summary>

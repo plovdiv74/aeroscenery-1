@@ -322,18 +322,5 @@ namespace AeroScenery.UI
                 downloadWaitRandomTextBox.Text = numbersOnly;
             }
         }
-
-        private void AddUserFolderToConfigButton_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-
     }
 }

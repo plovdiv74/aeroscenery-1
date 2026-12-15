@@ -90,13 +90,7 @@
     <Compile Include="AFS4\TthRenderer.cs" />
     <Compile Include="AFS4\TthWriter.cs" />
     <Compile Include="AFS4\WebMercator.cs" />
-    <Compile Include="Common\BetterWebClient.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Common\Direction.cs" />
     <Compile Include="Common\DirectoryHelper.cs" />
-    <Compile Include="Common\GeoArea.cs" />
-    <Compile Include="Common\GeoCoordinate.cs" />
     <Compile Include="Common\GMapProviderHelper.cs" />
     <Compile Include="Common\ImageTile.cs" />
     <Compile Include="Common\OrthophotoSourceSettings.cs" />
@@ -115,18 +109,6 @@
     <Compile Include="Controls\CustomMessageBox.designer.cs">
       <DependentUpon>CustomMessageBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controls\SuperContextMenu\PoppedContainer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\SuperContextMenu\PoppedContainer.Designer.cs">
-      <DependentUpon>PoppedContainer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\SuperContextMenu\PopperContainer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Controls\SuperContextMenu\PopperContainer.Designer.cs">
-      <DependentUpon>PopperContainer.cs</DependentUpon>
-    </Compile>
     <Compile Include="Data\IDataRepository.cs" />
     <Compile Include="Data\Mappers\GridSquareMapper.cs" />
     <Compile Include="Data\Models\DatabaseVersion.cs" />
@@ -137,7 +119,6 @@
     <Compile Include="Data\SqlLiteDataRepository.cs" />
     <Compile Include="Download\DownloadManager.cs" />
     <Compile Include="Download\DownloadThreadProgress.cs" />
-    <Compile Include="ElevationData\ElevationDataManager.cs" />
     <Compile Include="FileManagement\FileManager.cs" />
     <Compile Include="FileManagement\SceneryInstaller.cs" />
     <Compile Include="OrthophotoSources\BingHelper.cs" />
@@ -187,9 +168,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\CustomMessageBox.resx">
       <DependentUpon>CustomMessageBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\SuperContextMenu\PoppedContainer.resx">
-      <DependentUpon>PoppedContainer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\FileOperationProgressForm.resx">
       <DependentUpon>FileOperationProgressForm.cs</DependentUpon>

@@ -37,15 +37,7 @@ namespace AeroScenery.AFS4
 
         /// <summary>
         /// The BC1 mip chain of a 2048x2048 RGB image (3 bytes per pixel, rows from the south); each level is the 2x2
-        /// box average of the one before.
-        /// </summary>
-        public static byte[] Bc1Chain(byte[] rgb)
-        {
-            return Bc1Chain(rgb, null);
-        }
-
-        /// <summary>
-        /// The BC1 mip chain of a 2048x2048 RGB image with its coverage (one byte per pixel: 255 opaque, 0 transparent
+        /// box average of the one before. With its coverage (one byte per pixel: 255 opaque, 0 transparent
         /// and without imagery, between: imagery shown with that probability; null if all opaque). Each level's
         /// coverage is dithered into BC1's one-bit alpha (Dither); transparent pixels use BC1's transparent index
         /// (blocks in 3-colour mode), which Aerofly shows its own imagery through. Mips average the coverage, and the
@@ -91,15 +83,8 @@ namespace AeroScenery.AFS4
         }
 
         /// <summary>
-        /// Writes a ttc from the 2048x2048 RGB image (3 bytes per pixel, rows from the south).
-        /// </summary>
-        public static void Write(string path, byte[] rgb)
-        {
-            WriteChain(path, Bc1Chain(rgb));
-        }
-
-        /// <summary>
-        /// Writes a ttc from the 2048x2048 RGB image and its coverage (null if all opaque; see Bc1Chain).
+        /// Writes a ttc from the 2048x2048 RGB image (3 bytes per pixel, rows from the south) and its coverage (null if
+        /// all opaque; see Bc1Chain).
         /// </summary>
         public static void Write(string path, byte[] rgb, byte[] coverage)
         {

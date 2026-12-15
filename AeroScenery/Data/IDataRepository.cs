@@ -34,12 +34,6 @@ namespace AeroScenery.Data
         /// 
         /// </summary>
         /// <param name="gridSquare"></param>
-        void DeleteGridSquare(GridSquare gridSquare);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="gridSquare"></param>
         void DeleteGridSquare(string gridSquareName);
 
         /// <summary>
